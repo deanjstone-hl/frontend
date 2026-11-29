@@ -62,6 +62,23 @@ describe("registry/links/links.json", () => {
     }
   })
 
+  // 30 Nov 2026 (frontend#241): the tunnel host in front of the homelab roles server. The jobs-api Worker
+  // calls it (JOBS_ORIGIN_HOST); it is an origin, not an app a person opens, so it stays out of the switcher.
+  it("registers the jobs-origin tunnel host behind Access, out of the switcher", () => {
+    const entry = registry.entries.find((candidate: Entry) => candidate.id === "jobs-origin")
+    expect(entry).toMatchObject({
+      bucket: "external",
+      status: "live",
+      host: "jobs-origin.myargus.cc",
+      path: "/",
+      hosting: "tunnel",
+      access: true,
+      switcher: false,
+      routes: [],
+      probe: { status: 302 },
+    })
+  })
+
   it("keeps the schema's enums equal to the validator's", () => {
     const schema = readJson("registry/links/links.schema.json")
     const entry = schema.properties.entries.items.properties

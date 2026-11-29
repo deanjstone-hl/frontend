@@ -17,9 +17,9 @@ const cleanLive = () => ({
   dns: [
     "myargus.cc", "budget.myargus.cc", "stockade.myargus.cc", "ops.myargus.cc", "mail.myargus.cc",
     "watchtower.myargus.cc", "capture.myargus.cc", "taskview.myargus.cc", "board.myargus.cc",
-    "knowledge.myargus.cc", "api.myargus.cc", "mcp.myargus.cc", "memory.myargus.cc",
+    "knowledge.myargus.cc", "api.myargus.cc", "mcp.myargus.cc", "memory.myargus.cc", "jobs-origin.myargus.cc",
   ].map((name) => ({ type: "CNAME", name })),
-  ingress: ["budget.myargus.cc", "api.myargus.cc", "ops.myargus.cc", "capture.myargus.cc", "taskview.myargus.cc"],
+  ingress: ["budget.myargus.cc", "api.myargus.cc", "ops.myargus.cc", "capture.myargus.cc", "taskview.myargus.cc", "jobs-origin.myargus.cc"],
   // 25 Nov 2026: an apex app and a wildcard app wall everything; bypass apps open the hosts that must stay public.
   access: ["myargus.cc", "*.myargus.cc", "ops.myargus.cc", "mail.myargus.cc", "capture.myargus.cc", "taskview.myargus.cc"],
   bypass: [
