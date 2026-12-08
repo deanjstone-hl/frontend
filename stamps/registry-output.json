@@ -7,7 +7,7 @@
     }
   },
   "input": {
-    "hash": "ab3da4cd01841b329545e7db468680df85544b2f0bef49a6648042119ea7e319",
+    "hash": "1606f8fd5f002ac639fa02fce749bcbf8549d59f7fbf45804463f90d0906a160",
     "files": {
       "registry.json": "ab99c412c44f4fca88e9041598abb8a509f3b1353cd8b999db6cc00ee078875f",
       "registry/app-html-head/app-html-head.html": "d0a957059db004b4926d8aea3d7cfa4ff71912d6af71da2132971b449b6d8fa6",
@@ -64,7 +64,7 @@
       "registry/base-nova/ui/input-group.tsx": "e737e06409d388a66e493e495f8f93b15052945f18eadfc2e95f04999c670452",
       "registry/base-nova/ui/input-otp.tsx": "816cf32899b8ec58b42d0facff1c86438ab765f45691f28541677df4c59098a0",
       "registry/base-nova/ui/input.tsx": "f297403143f5a5e08bb1773466d352f61f6f4dffec2e743ebbd4cae538edef26",
-      "registry/base-nova/ui/item.tsx": "ee5f73283e23833f5b960cd69265cf654fece0d4d5c0bd33ba5f24b0bbec1bbb",
+      "registry/base-nova/ui/item.tsx": "eb7961b42e45353d064d62dfb1ebc9a53de9f118e094566fc3ca5fc21d6105b1",
       "registry/base-nova/ui/kbd.tsx": "d17724eb15923ea4f0432cd1cf22538addb14a386f4f9326661efcce7f97e33b",
       "registry/base-nova/ui/label.tsx": "0a7ad9a0221b6a6a822289f146f91826374cedcd9f11c7b3525a5b41a86d9d0b",
       "registry/base-nova/ui/link-pill.tsx": "33a7f715ff5fcc3ee11be7490d0e8e2927151c1635a4c33c7384c70294576fad",
@@ -138,7 +138,7 @@
     }
   },
   "output": {
-    "hash": "5b1f50f0cc36fc93e5c2ffddf0f4b4c4191f9dcfdbdd5e322b157d5a07c736bd",
+    "hash": "9401d63ded6f2ab6270509888a43f3efb1c34e3c668d9fad5dcaed5ea067fa51",
     "files": {
       "r/accordion.json": "520dc8d11031fbc0f6064a4d40f51f0c4989c5a27cb7b62c3d02b923f9fae897",
       "r/alert-dialog.json": "19842157d20aecc58b2af6df11ab993c78f1c0c04ef5bba82bca00ceac0d5069",
@@ -191,7 +191,7 @@
       "r/input-otp.json": "0ce933ac9afe55481e73e751441209b61408dfcc7fda3f04fae66cb3e697fab0",
       "r/input.json": "bc6b588f0fe624ebedf144ffe48960e7f9d01da2ab0098ad603f33a6f6a8d169",
       "r/issue-row.json": "062297ab0891fda1c8137fd1f7264dbceabfebc5047a0fb0f604c2840ce64900",
-      "r/item.json": "27b014b43c07699a0ad9d5262d6bc905ff4ac3be8feacd160963108f6b263e62",
+      "r/item.json": "dcb4015712ef52a8237dd5f6e618f8905fec14ce5c72a7311a62a0b5265f99ff",
       "r/kbd.json": "b9da86917904188ccdbf295720558021e528059a7c233b483a3c4f523c43f231",
       "r/label.json": "92ac7f68b2446fd383d73d6992d5f06e34f524ca68caf919363ee4e441da7ee7",
       "r/link-check.json": "5605b83ad5529716cceff7bad3841567810eb0f36a92f5d50f62cd7b145fc06d",

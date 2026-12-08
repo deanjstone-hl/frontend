@@ -39,3 +39,13 @@ describe("Item text", () => {
     expect(screen.getByText(LONG).className).toContain("line-clamp-1")
   })
 })
+
+describe("Item size xs", () => {
+  it("drops padding inside menu-content as well as dropdown-menu-content", () => {
+    render(<Item size="xs">Menu item</Item>)
+
+    const item = screen.getByText("Menu item")
+    expect(item.className).toContain("in-data-[slot=dropdown-menu-content]:p-0")
+    expect(item.className).toContain("in-data-[slot=menu-content]:p-0")
+  })
+})
