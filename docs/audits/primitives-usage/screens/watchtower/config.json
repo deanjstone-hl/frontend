@@ -1,7 +1,7 @@
 {
   "app": "watchtower",
   "repo": "argus",
-  "sha": "077d1ff",
+  "sha": "3d1e43d",
   "baseUrl": "http://127.0.0.1:4314",
   "base": "/",
   "mocksFile": "mocks.json",
