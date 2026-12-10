@@ -43,25 +43,25 @@
      },
      "headingVisible": {
       "pass": true,
-      "detail": "h2 \"multi\" at 104px"
+      "detail": "h2 \"Needs attention 6\" at 155px"
      },
      "headingOutweighsRows": {
       "pass": true,
-      "detail": "heading 500/500/500, row title 500"
+      "detail": "heading 500/500/500/500/500, row title 500"
      },
      "headingOutweighsRowsDesktop": {
       "pass": true,
-      "detail": "heading 600/500/500/500/500, row title 500"
+      "detail": "heading 600/500/500/500/500/500/500/500, row title 500"
      }
     },
     "clutter": {
      "chipsPerRow": {
       "pass": false,
-      "detail": "max 2 in 7 rows"
+      "detail": "max 2 in 10 rows"
      },
      "coloursPerRow": {
       "pass": true,
-      "detail": "max 2"
+      "detail": "max 1"
      },
      "noNestedBorders": {
       "pass": true,
@@ -73,19 +73,19 @@
      },
      "coloursPerRowDesktop": {
       "pass": true,
-      "detail": "max 2"
+      "detail": "max 1"
      },
      "nothingCutOff": {
-      "pass": true,
-      "detail": "0 texts cut short, 0 of them in list rows"
+      "pass": false,
+      "detail": "1 texts cut short, 1 of them in list rows"
      },
      "interactiveCount": {
       "pass": true,
-      "detail": "8"
+      "detail": "7"
      },
      "alphaSteps": {
       "pass": true,
-      "detail": "3: 0.15, 0.6, 0.74"
+      "detail": "3: 0.1, 0.6, 0.74"
      }
     },
     "action": {
@@ -109,15 +109,15 @@
     "state": {
      "moreThanColour": {
       "pass": true,
-      "detail": "0 of 25 carry colour alone"
+      "detail": "0 of 16 carry colour alone"
      },
      "statusFromTokens": {
       "pass": false,
-      "detail": "#bb4d00×6, #009a65×5, #009966×5, #bc4a00×3"
+      "detail": "#894e00×3"
      },
      "progressShown": {
       "pass": true,
-      "detail": "0 counted headings, 0 progress elements, 1 \"n of m\" or percent texts"
+      "detail": "2 counted headings, 0 progress elements, 0 \"n of m\" or percent texts"
      },
      "emptySaysNext": {
       "pass": null,
@@ -127,15 +127,15 @@
     "reading": {
      "bodyText": {
       "pass": false,
-      "detail": "12px"
+      "detail": "14px"
      },
      "lineLength": {
       "pass": null,
       "detail": "no wrapped paragraph on desktop"
      },
      "contrast": {
-      "pass": false,
-      "detail": "iphone-light 8, iphone-dark 0, desktop-light 8, desktop-dark 0"
+      "pass": true,
+      "detail": "iphone-light 0, iphone-dark 0, desktop-light 0, desktop-dark 0"
      },
      "noSidewaysScroll": {
       "pass": true,
@@ -162,7 +162,7 @@
        },
        {
         "size": 14,
-        "chars": 51
+        "chars": 110
        },
        {
         "size": 13,
@@ -170,7 +170,7 @@
        },
        {
         "size": 12,
-        "chars": 236
+        "chars": 278
        }
       ],
       "largest": {
@@ -183,59 +183,103 @@
       "headings": [
        {
         "tag": "h2",
-        "text": "multi",
+        "text": "Needs attention 6",
         "size": 12,
         "weight": 500,
-        "top": 104
+        "top": 155
        },
        {
-        "tag": "h2",
+        "tag": "h3",
         "text": "cloudflare",
         "size": 12,
         "weight": 500,
-        "top": 242
+        "top": 187
        },
        {
-        "tag": "h2",
+        "tag": "h3",
         "text": "homelab",
         "size": 12,
         "weight": 500,
-        "top": 470
+        "top": 309
+       },
+       {
+        "tag": "h3",
+        "text": "multi",
+        "size": 12,
+        "weight": 500,
+        "top": 611
+       },
+       {
+        "tag": "h3",
+        "text": "supabase",
+        "size": 12,
+        "weight": 500,
+        "top": 733
        }
       ]
      },
      "rows": {
-      "count": 7,
+      "count": 10,
       "sample": [
        {
-        "height": 78,
+        "height": 106,
         "chips": 1,
         "chipTexts": [
-         "Healthy"
+         "Down"
         ],
         "colours": 1,
         "colourValues": [
-         "#009966"
+         "#c10007"
         ],
         "nested": 0,
         "titleWeight": 500,
         "titleSize": 14,
-        "titleText": "Disk /"
+        "titleText": "myargus"
+       },
+       {
+        "height": 106,
+        "chips": 1,
+        "chipTexts": [
+         "Degraded"
+        ],
+        "colours": 1,
+        "colourValues": [
+         "#8a5300"
+        ],
+        "nested": 0,
+        "titleWeight": 500,
+        "titleSize": 14,
+        "titleText": "AI usage"
+       },
+       {
+        "height": 106,
+        "chips": 1,
+        "chipTexts": [
+         "Unreachable"
+        ],
+        "colours": 1,
+        "colourValues": [
+         "#b04400"
+        ],
+        "nested": 0,
+        "titleWeight": 500,
+        "titleSize": 14,
+        "titleText": "supabase:examplefixtureref0001"
        },
        {
         "height": 78,
         "chips": 1,
         "chipTexts": [
-         "Healthy"
+         "Down"
         ],
         "colours": 1,
         "colourValues": [
-         "#009966"
+         "#c10007"
         ],
         "nested": 0,
         "titleWeight": 500,
         "titleSize": 14,
-        "titleText": "Uptime"
+        "titleText": "session-tasks.service"
        },
        {
         "height": 78,
@@ -243,10 +287,9 @@
         "chipTexts": [
          "Degraded"
         ],
-        "colours": 2,
+        "colours": 1,
         "colourValues": [
-         "#bc4a00",
-         "#bb4d00"
+         "#8a5300"
         ],
         "nested": 0,
         "titleWeight": 500,
@@ -255,62 +298,32 @@
        },
        {
         "height": 78,
-        "chips": 1,
-        "chipTexts": [
-         "Healthy"
-        ],
-        "colours": 1,
-        "colourValues": [
-         "#009966"
-        ],
-        "nested": 0,
-        "titleWeight": 500,
-        "titleSize": 14,
-        "titleText": "Scanner"
-       },
-       {
-        "height": 78,
         "chips": 2,
         "chipTexts": [
          "Stale",
          "Degraded"
         ],
-        "colours": 2,
+        "colours": 1,
         "colourValues": [
-         "#bc4a00",
-         "#bb4d00"
+         "#8a5300"
         ],
         "nested": 0,
         "titleWeight": 500,
         "titleSize": 14,
         "titleText": "Syncthing"
-       },
-       {
-        "height": 78,
-        "chips": 1,
-        "chipTexts": [
-         "Healthy"
-        ],
-        "colours": 1,
-        "colourValues": [
-         "#009966"
-        ],
-        "nested": 0,
-        "titleWeight": 500,
-        "titleSize": 14,
-        "titleText": "agent-engine.service"
        }
       ],
       "maxChips": 2,
-      "maxColours": 2,
+      "maxColours": 1,
       "nested": 0,
       "heights": [
-       78
+       78,
+       106
       ],
       "titleWeightMax": 500
      },
      "interactive": {
-      "firstViewport": 8,
+      "firstViewport": 7,
       "measured": 12,
       "small": 0,
       "smallSample": [],
@@ -332,23 +345,23 @@
        "height": 44
       },
       {
-       "what": "AI usage5m agoDegradedwsl2 unreachable: ",
+       "what": "myargus6m agoDownLatest deployment (prod",
        "tag": "button",
-       "top": 132,
-       "bottom": 210,
+       "top": 215,
+       "bottom": 293,
        "left": 16,
        "inFirstViewport": true,
-       "centreAt": 0.2,
+       "centreAt": 0.3,
        "pinnedToBottom": false,
        "primaryFill": false,
        "width": 358,
        "height": 78
       },
       {
-       "what": "myargus6m agoDownLatest deployment (prod",
+       "what": "session-tasks.service6m agoDownfailed (f",
        "tag": "button",
-       "top": 270,
-       "bottom": 348,
+       "top": 337,
+       "bottom": 415,
        "left": 16,
        "inFirstViewport": true,
        "centreAt": 0.4,
@@ -358,23 +371,10 @@
        "height": 78
       },
       {
-       "what": "reader-api6m agoHealthyproduction · depl",
+       "what": "Printer5m agoDegradedtoner-low",
        "tag": "button",
-       "top": 360,
-       "bottom": 438,
-       "left": 16,
-       "inFirstViewport": true,
-       "centreAt": 0.5,
-       "pinnedToBottom": false,
-       "primaryFill": false,
-       "width": 358,
-       "height": 78
-      },
-      {
-       "what": "Disk /5m agoHealthy62% used",
-       "tag": "button",
-       "top": 498,
-       "bottom": 576,
+       "top": 427,
+       "bottom": 505,
        "left": 16,
        "inFirstViewport": true,
        "centreAt": 0.6,
@@ -384,10 +384,10 @@
        "height": 78
       },
       {
-       "what": "Uptime5m agoHealthyup 14d 0h",
+       "what": "Syncthing21m agoStaleDegraded2 items out",
        "tag": "button",
-       "top": 588,
-       "bottom": 666,
+       "top": 517,
+       "bottom": 595,
        "left": 16,
        "inFirstViewport": true,
        "centreAt": 0.7,
@@ -397,10 +397,10 @@
        "height": 78
       },
       {
-       "what": "Printer5m agoDegradedtoner-low",
+       "what": "AI usage5m agoDegradedwsl2 unreachable: ",
        "tag": "button",
-       "top": 678,
-       "bottom": 756,
+       "top": 639,
+       "bottom": 717,
        "left": 16,
        "inFirstViewport": true,
        "centreAt": 0.8,
@@ -410,23 +410,23 @@
        "height": 78
       },
       {
-       "what": "Scanner5m agoHealthyidle · feeder empty",
+       "what": "supabase:examplefixtureref000110m agoUnr",
        "tag": "button",
-       "top": 768,
-       "bottom": 846,
+       "top": 761,
+       "bottom": 839,
        "left": 16,
-       "inFirstViewport": false,
-       "centreAt": 1,
+       "inFirstViewport": true,
+       "centreAt": 0.9,
        "pinnedToBottom": false,
        "primaryFill": false,
        "width": 358,
        "height": 78
       },
       {
-       "what": "Syncthing21m agoStaleDegraded2 items out",
+       "what": "reader-api6m agoHealthyproduction · depl",
        "tag": "button",
-       "top": 858,
-       "bottom": 936,
+       "top": 931,
+       "bottom": 1009,
        "left": 16,
        "inFirstViewport": false,
        "centreAt": 1.1,
@@ -436,23 +436,10 @@
        "height": 78
       },
       {
-       "what": "agent-engine.service6m agoHealthyactive ",
+       "what": "Disk /5m agoHealthy62% used",
        "tag": "button",
-       "top": 948,
-       "bottom": 1026,
-       "left": 16,
-       "inFirstViewport": false,
-       "centreAt": 1.2,
-       "pinnedToBottom": false,
-       "primaryFill": false,
-       "width": 358,
-       "height": 78
-      },
-      {
-       "what": "session-tasks.service6m agoDownfailed (f",
-       "tag": "button",
-       "top": 1038,
-       "bottom": 1116,
+       "top": 1053,
+       "bottom": 1131,
        "left": 16,
        "inFirstViewport": false,
        "centreAt": 1.3,
@@ -462,10 +449,10 @@
        "height": 78
       },
       {
-       "what": "supabase:examplefixtureref000110m agoUnr",
+       "what": "Uptime5m agoHealthyup 14d 0h",
        "tag": "button",
-       "top": 1176,
-       "bottom": 1254,
+       "top": 1143,
+       "bottom": 1221,
        "left": 16,
        "inFirstViewport": false,
        "centreAt": 1.4,
@@ -473,10 +460,36 @@
        "primaryFill": false,
        "width": 358,
        "height": 78
+      },
+      {
+       "what": "Scanner5m agoHealthyidle · feeder empty",
+       "tag": "button",
+       "top": 1233,
+       "bottom": 1311,
+       "left": 16,
+       "inFirstViewport": false,
+       "centreAt": 1.5,
+       "pinnedToBottom": false,
+       "primaryFill": false,
+       "width": 358,
+       "height": 78
+      },
+      {
+       "what": "agent-engine.service6m agoHealthyactive ",
+       "tag": "button",
+       "top": 1323,
+       "bottom": 1401,
+       "left": 16,
+       "inFirstViewport": false,
+       "centreAt": 1.6,
+       "pinnedToBottom": false,
+       "primaryFill": false,
+       "width": 358,
+       "height": 78
       }
      ],
      "alphaSteps": [
-      0.15,
+      0.1,
       0.6,
       0.74
      ],
@@ -488,113 +501,40 @@
        "--unreachable #b04400",
        "--destructive #c10007"
       ],
-      "statusColoured": 25,
+      "statusColoured": 16,
       "offToken": [
        {
-        "colour": "#bb4d00",
+        "colour": "#894e00",
         "family": "amber",
-        "count": 6,
-        "sample": "SPAN"
-       },
-       {
-        "colour": "#009a65",
-        "family": "green",
-        "count": 5,
-        "sample": "Healthy"
-       },
-       {
-        "colour": "#009966",
-        "family": "green",
-        "count": 5,
-        "sample": "SPAN"
-       },
-       {
-        "colour": "#bc4a00",
-        "family": "red",
         "count": 3,
         "sample": "Degraded"
        }
       ],
       "colourOnly": 0,
       "colourOnlySamples": [],
-      "countsInHeadings": 0,
-      "progressText": 1,
+      "countsInHeadings": 2,
+      "progressText": 0,
       "usesSafeTokens": true,
       "progressElements": 0,
       "empties": []
      },
      "reading": {
-      "bodySize": 12,
+      "bodySize": 14,
       "lines": [],
-      "contrastChecked": 50,
+      "contrastChecked": 55,
       "contrastUnknown": 0,
-      "contrastFails": [
-       {
-        "text": "Degraded",
-        "ratio": 3.8,
-        "size": 13,
-        "colour": "#bb4d00",
-        "on": "#ecddd3"
-       },
-       {
-        "text": "Healthy",
-        "ratio": 2.86,
-        "size": 13,
-        "colour": "#009966",
-        "on": "#d0e9e2"
-       },
-       {
-        "text": "Healthy",
-        "ratio": 2.86,
-        "size": 13,
-        "colour": "#009966",
-        "on": "#d0e9e2"
-       },
-       {
-        "text": "Healthy",
-        "ratio": 2.86,
-        "size": 13,
-        "colour": "#009966",
-        "on": "#d0e9e2"
-       },
-       {
-        "text": "Degraded",
-        "ratio": 3.8,
-        "size": 13,
-        "colour": "#bb4d00",
-        "on": "#ecddd3"
-       },
-       {
-        "text": "Healthy",
-        "ratio": 2.86,
-        "size": 13,
-        "colour": "#009966",
-        "on": "#d0e9e2"
-       },
-       {
-        "text": "Degraded",
-        "ratio": 3.8,
-        "size": 13,
-        "colour": "#bb4d00",
-        "on": "#ecddd3"
-       },
-       {
-        "text": "Healthy",
-        "ratio": 2.86,
-        "size": 13,
-        "colour": "#009966",
-        "on": "#d0e9e2"
-       }
-      ],
-      "contrastFailCount": 8,
+      "contrastFails": [],
+      "contrastFailCount": 0,
       "overflowX": 0,
       "runningAnimations": 0
      },
-     "textRuns": 50,
+     "textRuns": 55,
      "truncated": {
-      "count": 0,
-      "inRows": 0,
-      "sample": []
+      "count": 1,
+      "inRows": 1,
+      "sample": [
+       "supabase:examplefixtureref0001 (60% shown)"
+      ]
      },
      "covered": {
       "runs": 0,
@@ -618,7 +558,7 @@
        },
        {
         "size": 14,
-        "chars": 51
+        "chars": 110
        },
        {
         "size": 13,
@@ -626,7 +566,7 @@
        },
        {
         "size": 12,
-        "chars": 236
+        "chars": 278
        }
       ],
       "largest": {
@@ -639,59 +579,103 @@
       "headings": [
        {
         "tag": "h2",
-        "text": "multi",
+        "text": "Needs attention 6",
         "size": 12,
         "weight": 500,
-        "top": 104
+        "top": 155
        },
        {
-        "tag": "h2",
+        "tag": "h3",
         "text": "cloudflare",
         "size": 12,
         "weight": 500,
-        "top": 242
+        "top": 187
        },
        {
-        "tag": "h2",
+        "tag": "h3",
         "text": "homelab",
         "size": 12,
         "weight": 500,
-        "top": 470
+        "top": 309
+       },
+       {
+        "tag": "h3",
+        "text": "multi",
+        "size": 12,
+        "weight": 500,
+        "top": 611
+       },
+       {
+        "tag": "h3",
+        "text": "supabase",
+        "size": 12,
+        "weight": 500,
+        "top": 733
        }
       ]
      },
      "rows": {
-      "count": 7,
+      "count": 10,
       "sample": [
        {
-        "height": 78,
+        "height": 106,
         "chips": 1,
         "chipTexts": [
-         "Healthy"
+         "Down"
         ],
         "colours": 1,
         "colourValues": [
-         "#00d492"
+         "#ff6467"
         ],
         "nested": 0,
         "titleWeight": 500,
         "titleSize": 14,
-        "titleText": "Disk /"
+        "titleText": "myargus"
+       },
+       {
+        "height": 106,
+        "chips": 1,
+        "chipTexts": [
+         "Degraded"
+        ],
+        "colours": 1,
+        "colourValues": [
+         "#fbbf24"
+        ],
+        "nested": 0,
+        "titleWeight": 500,
+        "titleSize": 14,
+        "titleText": "AI usage"
+       },
+       {
+        "height": 106,
+        "chips": 1,
+        "chipTexts": [
+         "Unreachable"
+        ],
+        "colours": 1,
+        "colourValues": [
+         "#fb923c"
+        ],
+        "nested": 0,
+        "titleWeight": 500,
+        "titleSize": 14,
+        "titleText": "supabase:examplefixtureref0001"
        },
        {
         "height": 78,
         "chips": 1,
         "chipTexts": [
-         "Healthy"
+         "Down"
         ],
         "colours": 1,
         "colourValues": [
-         "#00d492"
+         "#ff6467"
         ],
         "nested": 0,
         "titleWeight": 500,
         "titleSize": 14,
-        "titleText": "Uptime"
+        "titleText": "session-tasks.service"
        },
        {
         "height": 78,
@@ -701,27 +685,12 @@
         ],
         "colours": 1,
         "colourValues": [
-         "#ffb900"
+         "#fbbf24"
         ],
         "nested": 0,
         "titleWeight": 500,
         "titleSize": 14,
         "titleText": "Printer"
-       },
-       {
-        "height": 78,
-        "chips": 1,
-        "chipTexts": [
-         "Healthy"
-        ],
-        "colours": 1,
-        "colourValues": [
-         "#00d492"
-        ],
-        "nested": 0,
-        "titleWeight": 500,
-        "titleSize": 14,
-        "titleText": "Scanner"
        },
        {
         "height": 78,
@@ -732,39 +701,25 @@
         ],
         "colours": 1,
         "colourValues": [
-         "#ffb900"
+         "#fbbf24"
         ],
         "nested": 0,
         "titleWeight": 500,
         "titleSize": 14,
         "titleText": "Syncthing"
-       },
-       {
-        "height": 78,
-        "chips": 1,
-        "chipTexts": [
-         "Healthy"
-        ],
-        "colours": 1,
-        "colourValues": [
-         "#00d492"
-        ],
-        "nested": 0,
-        "titleWeight": 500,
-        "titleSize": 14,
-        "titleText": "agent-engine.service"
        }
       ],
       "maxChips": 2,
       "maxColours": 1,
       "nested": 0,
       "heights": [
-       78
+       78,
+       106
       ],
       "titleWeightMax": 500
      },
      "interactive": {
-      "firstViewport": 8,
+      "firstViewport": 7,
       "measured": 12,
       "small": 0,
       "smallSample": [],
@@ -786,23 +741,23 @@
        "height": 44
       },
       {
-       "what": "AI usage5m agoDegradedwsl2 unreachable: ",
+       "what": "myargus6m agoDownLatest deployment (prod",
        "tag": "button",
-       "top": 132,
-       "bottom": 210,
+       "top": 215,
+       "bottom": 293,
        "left": 16,
        "inFirstViewport": true,
-       "centreAt": 0.2,
+       "centreAt": 0.3,
        "pinnedToBottom": false,
        "primaryFill": false,
        "width": 358,
        "height": 78
       },
       {
-       "what": "myargus6m agoDownLatest deployment (prod",
+       "what": "session-tasks.service6m agoDownfailed (f",
        "tag": "button",
-       "top": 270,
-       "bottom": 348,
+       "top": 337,
+       "bottom": 415,
        "left": 16,
        "inFirstViewport": true,
        "centreAt": 0.4,
@@ -812,23 +767,10 @@
        "height": 78
       },
       {
-       "what": "reader-api6m agoHealthyproduction · depl",
+       "what": "Printer5m agoDegradedtoner-low",
        "tag": "button",
-       "top": 360,
-       "bottom": 438,
-       "left": 16,
-       "inFirstViewport": true,
-       "centreAt": 0.5,
-       "pinnedToBottom": false,
-       "primaryFill": false,
-       "width": 358,
-       "height": 78
-      },
-      {
-       "what": "Disk /5m agoHealthy62% used",
-       "tag": "button",
-       "top": 498,
-       "bottom": 576,
+       "top": 427,
+       "bottom": 505,
        "left": 16,
        "inFirstViewport": true,
        "centreAt": 0.6,
@@ -838,10 +780,10 @@
        "height": 78
       },
       {
-       "what": "Uptime5m agoHealthyup 14d 0h",
+       "what": "Syncthing21m agoStaleDegraded2 items out",
        "tag": "button",
-       "top": 588,
-       "bottom": 666,
+       "top": 517,
+       "bottom": 595,
        "left": 16,
        "inFirstViewport": true,
        "centreAt": 0.7,
@@ -851,10 +793,10 @@
        "height": 78
       },
       {
-       "what": "Printer5m agoDegradedtoner-low",
+       "what": "AI usage5m agoDegradedwsl2 unreachable: ",
        "tag": "button",
-       "top": 678,
-       "bottom": 756,
+       "top": 639,
+       "bottom": 717,
        "left": 16,
        "inFirstViewport": true,
        "centreAt": 0.8,
@@ -864,23 +806,23 @@
        "height": 78
       },
       {
-       "what": "Scanner5m agoHealthyidle · feeder empty",
+       "what": "supabase:examplefixtureref000110m agoUnr",
        "tag": "button",
-       "top": 768,
-       "bottom": 846,
+       "top": 761,
+       "bottom": 839,
        "left": 16,
-       "inFirstViewport": false,
-       "centreAt": 1,
+       "inFirstViewport": true,
+       "centreAt": 0.9,
        "pinnedToBottom": false,
        "primaryFill": false,
        "width": 358,
        "height": 78
       },
       {
-       "what": "Syncthing21m agoStaleDegraded2 items out",
+       "what": "reader-api6m agoHealthyproduction · depl",
        "tag": "button",
-       "top": 858,
-       "bottom": 936,
+       "top": 931,
+       "bottom": 1009,
        "left": 16,
        "inFirstViewport": false,
        "centreAt": 1.1,
@@ -890,23 +832,10 @@
        "height": 78
       },
       {
-       "what": "agent-engine.service6m agoHealthyactive ",
+       "what": "Disk /5m agoHealthy62% used",
        "tag": "button",
-       "top": 948,
-       "bottom": 1026,
-       "left": 16,
-       "inFirstViewport": false,
-       "centreAt": 1.2,
-       "pinnedToBottom": false,
-       "primaryFill": false,
-       "width": 358,
-       "height": 78
-      },
-      {
-       "what": "session-tasks.service6m agoDownfailed (f",
-       "tag": "button",
-       "top": 1038,
-       "bottom": 1116,
+       "top": 1053,
+       "bottom": 1131,
        "left": 16,
        "inFirstViewport": false,
        "centreAt": 1.3,
@@ -916,13 +845,39 @@
        "height": 78
       },
       {
-       "what": "supabase:examplefixtureref000110m agoUnr",
+       "what": "Uptime5m agoHealthyup 14d 0h",
        "tag": "button",
-       "top": 1176,
-       "bottom": 1254,
+       "top": 1143,
+       "bottom": 1221,
        "left": 16,
        "inFirstViewport": false,
        "centreAt": 1.4,
+       "pinnedToBottom": false,
+       "primaryFill": false,
+       "width": 358,
+       "height": 78
+      },
+      {
+       "what": "Scanner5m agoHealthyidle · feeder empty",
+       "tag": "button",
+       "top": 1233,
+       "bottom": 1311,
+       "left": 16,
+       "inFirstViewport": false,
+       "centreAt": 1.5,
+       "pinnedToBottom": false,
+       "primaryFill": false,
+       "width": 358,
+       "height": 78
+      },
+      {
+       "what": "agent-engine.service6m agoHealthyactive ",
+       "tag": "button",
+       "top": 1323,
+       "bottom": 1401,
+       "left": 16,
+       "inFirstViewport": false,
+       "centreAt": 1.6,
        "pinnedToBottom": false,
        "primaryFill": false,
        "width": 358,
@@ -942,56 +897,33 @@
        "--unreachable #fb923c",
        "--destructive #ff6467"
       ],
-      "statusColoured": 25,
-      "offToken": [
-       {
-        "colour": "#ffb900",
-        "family": "amber",
-        "count": 6,
-        "sample": "SPAN"
-       },
-       {
-        "colour": "#00d794",
-        "family": "green",
-        "count": 5,
-        "sample": "Healthy"
-       },
-       {
-        "colour": "#00d492",
-        "family": "green",
-        "count": 5,
-        "sample": "SPAN"
-       },
-       {
-        "colour": "#ffbc00",
-        "family": "amber",
-        "count": 3,
-        "sample": "Degraded"
-       }
-      ],
+      "statusColoured": 16,
+      "offToken": [],
       "colourOnly": 0,
       "colourOnlySamples": [],
-      "countsInHeadings": 0,
-      "progressText": 1,
+      "countsInHeadings": 2,
+      "progressText": 0,
       "usesSafeTokens": true,
       "progressElements": 0,
       "empties": []
      },
      "reading": {
-      "bodySize": 12,
+      "bodySize": 14,
       "lines": [],
-      "contrastChecked": 50,
+      "contrastChecked": 55,
       "contrastUnknown": 0,
       "contrastFails": [],
       "contrastFailCount": 0,
       "overflowX": 0,
       "runningAnimations": 0
      },
-     "textRuns": 50,
+     "textRuns": 55,
      "truncated": {
-      "count": 0,
-      "inRows": 0,
-      "sample": []
+      "count": 1,
+      "inRows": 1,
+      "sample": [
+       "supabase:examplefixtureref0001 (60% shown)"
+      ]
      },
      "covered": {
       "runs": 0,
@@ -1019,15 +951,15 @@
        },
        {
         "size": 14,
-        "chars": 177
+        "chars": 156
        },
        {
         "size": 13,
-        "chars": 83
+        "chars": 48
        },
        {
         "size": 12,
-        "chars": 343
+        "chars": 295
        }
       ],
       "largest": {
@@ -1047,31 +979,52 @@
        },
        {
         "tag": "h2",
-        "text": "multi",
+        "text": "Needs attention 6",
         "size": 12,
         "weight": 500,
-        "top": 159
+        "top": 210
        },
        {
-        "tag": "h2",
+        "tag": "h3",
         "text": "cloudflare",
         "size": 12,
         "weight": 500,
-        "top": 297
+        "top": 242
        },
        {
-        "tag": "h2",
+        "tag": "h3",
         "text": "homelab",
         "size": 12,
         "weight": 500,
-        "top": 435
+        "top": 364
        },
        {
-        "tag": "h2",
+        "tag": "h3",
+        "text": "multi",
+        "size": 12,
+        "weight": 500,
+        "top": 576
+       },
+       {
+        "tag": "h3",
         "text": "supabase",
         "size": 12,
         "weight": 500,
-        "top": 843
+        "top": 698
+       },
+       {
+        "tag": "h2",
+        "text": "Healthy 5",
+        "size": 12,
+        "weight": 500,
+        "top": 836
+       },
+       {
+        "tag": "h3",
+        "text": "cloudflare",
+        "size": 12,
+        "weight": 500,
+        "top": 868
        }
       ]
      },
@@ -1082,29 +1035,11 @@
         "height": 106,
         "chips": 1,
         "chipTexts": [
-         "Degraded"
+         "Down"
         ],
-        "colours": 2,
+        "colours": 1,
         "colourValues": [
-         "#bc4a00",
-         "#bb4d00"
-        ],
-        "nested": 0,
-        "titleWeight": 500,
-        "titleSize": 14,
-        "titleText": "AI usage"
-       },
-       {
-        "height": 106,
-        "chips": 2,
-        "chipTexts": [
-         "Down",
-         "Healthy"
-        ],
-        "colours": 2,
-        "colourValues": [
-         "#c10007",
-         "#009966"
+         "#c10007"
         ],
         "nested": 0,
         "titleWeight": 500,
@@ -1115,10 +1050,27 @@
         "height": 106,
         "chips": 1,
         "chipTexts": [
+         "Degraded"
+        ],
+        "colours": 1,
+        "colourValues": [
+         "#8a5300"
+        ],
+        "nested": 0,
+        "titleWeight": 500,
+        "titleSize": 14,
+        "titleText": "AI usage"
+       },
+       {
+        "height": 106,
+        "chips": 1,
+        "chipTexts": [
          "Unreachable"
         ],
-        "colours": 0,
-        "colourValues": [],
+        "colours": 1,
+        "colourValues": [
+         "#b04400"
+        ],
         "nested": 0,
         "titleWeight": 500,
         "titleSize": 14,
@@ -1128,31 +1080,16 @@
         "height": 78,
         "chips": 1,
         "chipTexts": [
-         "Healthy"
+         "Down"
         ],
         "colours": 1,
         "colourValues": [
-         "#009966"
+         "#c10007"
         ],
         "nested": 0,
         "titleWeight": 500,
         "titleSize": 14,
-        "titleText": "Disk /"
-       },
-       {
-        "height": 78,
-        "chips": 1,
-        "chipTexts": [
-         "Healthy"
-        ],
-        "colours": 1,
-        "colourValues": [
-         "#009966"
-        ],
-        "nested": 0,
-        "titleWeight": 500,
-        "titleSize": 14,
-        "titleText": "Uptime"
+        "titleText": "session-tasks.service"
        },
        {
         "height": 78,
@@ -1160,19 +1097,34 @@
         "chipTexts": [
          "Degraded"
         ],
-        "colours": 2,
+        "colours": 1,
         "colourValues": [
-         "#bc4a00",
-         "#bb4d00"
+         "#8a5300"
         ],
         "nested": 0,
         "titleWeight": 500,
         "titleSize": 14,
         "titleText": "Printer"
+       },
+       {
+        "height": 78,
+        "chips": 2,
+        "chipTexts": [
+         "Stale",
+         "Degraded"
+        ],
+        "colours": 1,
+        "colourValues": [
+         "#8a5300"
+        ],
+        "nested": 0,
+        "titleWeight": 500,
+        "titleSize": 14,
+        "titleText": "Syncthing"
        }
       ],
       "maxChips": 2,
-      "maxColours": 2,
+      "maxColours": 1,
       "nested": 0,
       "heights": [
        78,
@@ -1181,7 +1133,7 @@
       "titleWeightMax": 500
      },
      "interactive": {
-      "firstViewport": 13,
+      "firstViewport": 9,
       "measured": 13,
       "small": 1,
       "smallSample": [
@@ -1223,10 +1175,10 @@
        "height": 44
       },
       {
-       "what": "AI usage5m agoDegradedwsl2 unreachable: ",
+       "what": "myargus6m agoDownLatest deployment (prod",
        "tag": "button",
-       "top": 187,
-       "bottom": 265,
+       "top": 270,
+       "bottom": 348,
        "left": 460,
        "inFirstViewport": true,
        "centreAt": 0.3,
@@ -1236,52 +1188,13 @@
        "height": 78
       },
       {
-       "what": "myargus6m agoDownLatest deployment (prod",
+       "what": "session-tasks.service6m agoDownfailed (f",
        "tag": "button",
-       "top": 325,
-       "bottom": 403,
+       "top": 392,
+       "bottom": 470,
        "left": 460,
        "inFirstViewport": true,
-       "centreAt": 0.4,
-       "pinnedToBottom": false,
-       "primaryFill": false,
-       "width": 378,
-       "height": 78
-      },
-      {
-       "what": "reader-api6m agoHealthyproduction · depl",
-       "tag": "button",
-       "top": 325,
-       "bottom": 403,
-       "left": 850,
-       "inFirstViewport": true,
-       "centreAt": 0.4,
-       "pinnedToBottom": false,
-       "primaryFill": false,
-       "width": 378,
-       "height": 78
-      },
-      {
-       "what": "Disk /5m agoHealthy62% used",
-       "tag": "button",
-       "top": 463,
-       "bottom": 541,
-       "left": 460,
-       "inFirstViewport": true,
-       "centreAt": 0.6,
-       "pinnedToBottom": false,
-       "primaryFill": false,
-       "width": 378,
-       "height": 78
-      },
-      {
-       "what": "Uptime5m agoHealthyup 14d 0h",
-       "tag": "button",
-       "top": 463,
-       "bottom": 541,
-       "left": 850,
-       "inFirstViewport": true,
-       "centreAt": 0.6,
+       "centreAt": 0.5,
        "pinnedToBottom": false,
        "primaryFill": false,
        "width": 378,
@@ -1290,24 +1203,11 @@
       {
        "what": "Printer5m agoDegradedtoner-low",
        "tag": "button",
-       "top": 553,
-       "bottom": 631,
-       "left": 460,
-       "inFirstViewport": true,
-       "centreAt": 0.7,
-       "pinnedToBottom": false,
-       "primaryFill": false,
-       "width": 378,
-       "height": 78
-      },
-      {
-       "what": "Scanner5m agoHealthyidle · feeder empty",
-       "tag": "button",
-       "top": 553,
-       "bottom": 631,
+       "top": 392,
+       "bottom": 470,
        "left": 850,
        "inFirstViewport": true,
-       "centreAt": 0.7,
+       "centreAt": 0.5,
        "pinnedToBottom": false,
        "primaryFill": false,
        "width": 378,
@@ -1316,34 +1216,34 @@
       {
        "what": "Syncthing21m agoStaleDegraded2 items out",
        "tag": "button",
-       "top": 643,
-       "bottom": 721,
+       "top": 482,
+       "bottom": 560,
        "left": 460,
        "inFirstViewport": true,
-       "centreAt": 0.8,
+       "centreAt": 0.6,
        "pinnedToBottom": false,
        "primaryFill": false,
        "width": 378,
        "height": 78
       },
       {
-       "what": "agent-engine.service6m agoHealthyactive ",
+       "what": "AI usage5m agoDegradedwsl2 unreachable: ",
        "tag": "button",
-       "top": 643,
-       "bottom": 721,
-       "left": 850,
+       "top": 604,
+       "bottom": 682,
+       "left": 460,
        "inFirstViewport": true,
-       "centreAt": 0.8,
+       "centreAt": 0.7,
        "pinnedToBottom": false,
        "primaryFill": false,
        "width": 378,
        "height": 78
       },
       {
-       "what": "session-tasks.service6m agoDownfailed (f",
+       "what": "supabase:examplefixtureref000110m agoUnr",
        "tag": "button",
-       "top": 733,
-       "bottom": 811,
+       "top": 726,
+       "bottom": 804,
        "left": 460,
        "inFirstViewport": true,
        "centreAt": 0.9,
@@ -1353,10 +1253,10 @@
        "height": 78
       },
       {
-       "what": "supabase:examplefixtureref000110m agoUnr",
+       "what": "reader-api6m agoHealthyproduction · depl",
        "tag": "button",
-       "top": 871,
-       "bottom": 949,
+       "top": 896,
+       "bottom": 974,
        "left": 460,
        "inFirstViewport": false,
        "centreAt": 1,
@@ -1364,10 +1264,62 @@
        "primaryFill": false,
        "width": 378,
        "height": 78
+      },
+      {
+       "what": "Disk /5m agoHealthy62% used",
+       "tag": "button",
+       "top": 1018,
+       "bottom": 1096,
+       "left": 460,
+       "inFirstViewport": false,
+       "centreAt": 1.2,
+       "pinnedToBottom": false,
+       "primaryFill": false,
+       "width": 378,
+       "height": 78
+      },
+      {
+       "what": "Uptime5m agoHealthyup 14d 0h",
+       "tag": "button",
+       "top": 1018,
+       "bottom": 1096,
+       "left": 850,
+       "inFirstViewport": false,
+       "centreAt": 1.2,
+       "pinnedToBottom": false,
+       "primaryFill": false,
+       "width": 378,
+       "height": 78
+      },
+      {
+       "what": "Scanner5m agoHealthyidle · feeder empty",
+       "tag": "button",
+       "top": 1108,
+       "bottom": 1186,
+       "left": 460,
+       "inFirstViewport": false,
+       "centreAt": 1.3,
+       "pinnedToBottom": false,
+       "primaryFill": false,
+       "width": 378,
+       "height": 78
+      },
+      {
+       "what": "agent-engine.service6m agoHealthyactive ",
+       "tag": "button",
+       "top": 1108,
+       "bottom": 1186,
+       "left": 850,
+       "inFirstViewport": false,
+       "centreAt": 1.3,
+       "pinnedToBottom": false,
+       "primaryFill": false,
+       "width": 378,
+       "height": 78
       }
      ],
      "alphaSteps": [
-      0.15,
+      0.1,
       0.6,
       0.74
      ],
@@ -1379,37 +1331,19 @@
        "--unreachable #b04400",
        "--destructive #c10007"
       ],
-      "statusColoured": 25,
+      "statusColoured": 16,
       "offToken": [
        {
-        "colour": "#bb4d00",
+        "colour": "#894e00",
         "family": "amber",
-        "count": 6,
-        "sample": "SPAN"
-       },
-       {
-        "colour": "#009a65",
-        "family": "green",
-        "count": 5,
-        "sample": "Healthy"
-       },
-       {
-        "colour": "#009966",
-        "family": "green",
-        "count": 5,
-        "sample": "SPAN"
-       },
-       {
-        "colour": "#bc4a00",
-        "family": "red",
         "count": 3,
         "sample": "Degraded"
        }
       ],
       "colourOnly": 0,
       "colourOnlySamples": [],
-      "countsInHeadings": 0,
-      "progressText": 1,
+      "countsInHeadings": 2,
+      "progressText": 0,
       "usesSafeTokens": true,
       "progressElements": 0,
       "empties": []
@@ -1417,71 +1351,14 @@
      "reading": {
       "bodySize": 14,
       "lines": [],
-      "contrastChecked": 53,
+      "contrastChecked": 58,
       "contrastUnknown": 0,
-      "contrastFails": [
-       {
-        "text": "Degraded",
-        "ratio": 3.8,
-        "size": 13,
-        "colour": "#bb4d00",
-        "on": "#ecddd3"
-       },
-       {
-        "text": "Healthy",
-        "ratio": 2.86,
-        "size": 13,
-        "colour": "#009966",
-        "on": "#d0e9e2"
-       },
-       {
-        "text": "Healthy",
-        "ratio": 2.86,
-        "size": 13,
-        "colour": "#009966",
-        "on": "#d0e9e2"
-       },
-       {
-        "text": "Healthy",
-        "ratio": 2.86,
-        "size": 13,
-        "colour": "#009966",
-        "on": "#d0e9e2"
-       },
-       {
-        "text": "Degraded",
-        "ratio": 3.8,
-        "size": 13,
-        "colour": "#bb4d00",
-        "on": "#ecddd3"
-       },
-       {
-        "text": "Healthy",
-        "ratio": 2.86,
-        "size": 13,
-        "colour": "#009966",
-        "on": "#d0e9e2"
-       },
-       {
-        "text": "Degraded",
-        "ratio": 3.8,
-        "size": 13,
-        "colour": "#bb4d00",
-        "on": "#ecddd3"
-       },
-       {
-        "text": "Healthy",
-        "ratio": 2.86,
-        "size": 13,
-        "colour": "#009966",
-        "on": "#d0e9e2"
-       }
-      ],
-      "contrastFailCount": 8,
+      "contrastFails": [],
+      "contrastFailCount": 0,
       "overflowX": -8,
       "runningAnimations": 0
      },
-     "textRuns": 53,
+     "textRuns": 58,
      "truncated": {
       "count": 1,
       "inRows": 1,
@@ -1515,15 +1392,15 @@
        },
        {
         "size": 14,
-        "chars": 177
+        "chars": 156
        },
        {
         "size": 13,
-        "chars": 83
+        "chars": 48
        },
        {
         "size": 12,
-        "chars": 343
+        "chars": 295
        }
       ],
       "largest": {
@@ -1543,31 +1420,52 @@
        },
        {
         "tag": "h2",
-        "text": "multi",
+        "text": "Needs attention 6",
         "size": 12,
         "weight": 500,
-        "top": 159
+        "top": 210
        },
        {
-        "tag": "h2",
+        "tag": "h3",
         "text": "cloudflare",
         "size": 12,
         "weight": 500,
-        "top": 297
+        "top": 242
        },
        {
-        "tag": "h2",
+        "tag": "h3",
         "text": "homelab",
         "size": 12,
         "weight": 500,
-        "top": 435
+        "top": 364
        },
        {
-        "tag": "h2",
+        "tag": "h3",
+        "text": "multi",
+        "size": 12,
+        "weight": 500,
+        "top": 576
+       },
+       {
+        "tag": "h3",
         "text": "supabase",
         "size": 12,
         "weight": 500,
-        "top": 843
+        "top": 698
+       },
+       {
+        "tag": "h2",
+        "text": "Healthy 5",
+        "size": 12,
+        "weight": 500,
+        "top": 836
+       },
+       {
+        "tag": "h3",
+        "text": "cloudflare",
+        "size": 12,
+        "weight": 500,
+        "top": 868
        }
       ]
      },
@@ -1578,28 +1476,11 @@
         "height": 106,
         "chips": 1,
         "chipTexts": [
-         "Degraded"
+         "Down"
         ],
         "colours": 1,
         "colourValues": [
-         "#ffb900"
-        ],
-        "nested": 0,
-        "titleWeight": 500,
-        "titleSize": 14,
-        "titleText": "AI usage"
-       },
-       {
-        "height": 106,
-        "chips": 2,
-        "chipTexts": [
-         "Down",
-         "Healthy"
-        ],
-        "colours": 2,
-        "colourValues": [
-         "#ff6467",
-         "#00d492"
+         "#ff6467"
         ],
         "nested": 0,
         "titleWeight": 500,
@@ -1610,10 +1491,27 @@
         "height": 106,
         "chips": 1,
         "chipTexts": [
+         "Degraded"
+        ],
+        "colours": 1,
+        "colourValues": [
+         "#fbbf24"
+        ],
+        "nested": 0,
+        "titleWeight": 500,
+        "titleSize": 14,
+        "titleText": "AI usage"
+       },
+       {
+        "height": 106,
+        "chips": 1,
+        "chipTexts": [
          "Unreachable"
         ],
-        "colours": 0,
-        "colourValues": [],
+        "colours": 1,
+        "colourValues": [
+         "#fb923c"
+        ],
         "nested": 0,
         "titleWeight": 500,
         "titleSize": 14,
@@ -1623,31 +1521,16 @@
         "height": 78,
         "chips": 1,
         "chipTexts": [
-         "Healthy"
+         "Down"
         ],
         "colours": 1,
         "colourValues": [
-         "#00d492"
+         "#ff6467"
         ],
         "nested": 0,
         "titleWeight": 500,
         "titleSize": 14,
-        "titleText": "Disk /"
-       },
-       {
-        "height": 78,
-        "chips": 1,
-        "chipTexts": [
-         "Healthy"
-        ],
-        "colours": 1,
-        "colourValues": [
-         "#00d492"
-        ],
-        "nested": 0,
-        "titleWeight": 500,
-        "titleSize": 14,
-        "titleText": "Uptime"
+        "titleText": "session-tasks.service"
        },
        {
         "height": 78,
@@ -1657,16 +1540,32 @@
         ],
         "colours": 1,
         "colourValues": [
-         "#ffb900"
+         "#fbbf24"
         ],
         "nested": 0,
         "titleWeight": 500,
         "titleSize": 14,
         "titleText": "Printer"
+       },
+       {
+        "height": 78,
+        "chips": 2,
+        "chipTexts": [
+         "Stale",
+         "Degraded"
+        ],
+        "colours": 1,
+        "colourValues": [
+         "#fbbf24"
+        ],
+        "nested": 0,
+        "titleWeight": 500,
+        "titleSize": 14,
+        "titleText": "Syncthing"
        }
       ],
       "maxChips": 2,
-      "maxColours": 2,
+      "maxColours": 1,
       "nested": 0,
       "heights": [
        78,
@@ -1675,7 +1574,7 @@
       "titleWeightMax": 500
      },
      "interactive": {
-      "firstViewport": 13,
+      "firstViewport": 9,
       "measured": 13,
       "small": 1,
       "smallSample": [
@@ -1717,10 +1616,10 @@
        "height": 44
       },
       {
-       "what": "AI usage5m agoDegradedwsl2 unreachable: ",
+       "what": "myargus6m agoDownLatest deployment (prod",
        "tag": "button",
-       "top": 187,
-       "bottom": 265,
+       "top": 270,
+       "bottom": 348,
        "left": 460,
        "inFirstViewport": true,
        "centreAt": 0.3,
@@ -1730,52 +1629,13 @@
        "height": 78
       },
       {
-       "what": "myargus6m agoDownLatest deployment (prod",
+       "what": "session-tasks.service6m agoDownfailed (f",
        "tag": "button",
-       "top": 325,
-       "bottom": 403,
+       "top": 392,
+       "bottom": 470,
        "left": 460,
        "inFirstViewport": true,
-       "centreAt": 0.4,
-       "pinnedToBottom": false,
-       "primaryFill": false,
-       "width": 378,
-       "height": 78
-      },
-      {
-       "what": "reader-api6m agoHealthyproduction · depl",
-       "tag": "button",
-       "top": 325,
-       "bottom": 403,
-       "left": 850,
-       "inFirstViewport": true,
-       "centreAt": 0.4,
-       "pinnedToBottom": false,
-       "primaryFill": false,
-       "width": 378,
-       "height": 78
-      },
-      {
-       "what": "Disk /5m agoHealthy62% used",
-       "tag": "button",
-       "top": 463,
-       "bottom": 541,
-       "left": 460,
-       "inFirstViewport": true,
-       "centreAt": 0.6,
-       "pinnedToBottom": false,
-       "primaryFill": false,
-       "width": 378,
-       "height": 78
-      },
-      {
-       "what": "Uptime5m agoHealthyup 14d 0h",
-       "tag": "button",
-       "top": 463,
-       "bottom": 541,
-       "left": 850,
-       "inFirstViewport": true,
-       "centreAt": 0.6,
+       "centreAt": 0.5,
        "pinnedToBottom": false,
        "primaryFill": false,
        "width": 378,
@@ -1784,24 +1644,11 @@
       {
        "what": "Printer5m agoDegradedtoner-low",
        "tag": "button",
-       "top": 553,
-       "bottom": 631,
-       "left": 460,
-       "inFirstViewport": true,
-       "centreAt": 0.7,
-       "pinnedToBottom": false,
-       "primaryFill": false,
-       "width": 378,
-       "height": 78
-      },
-      {
-       "what": "Scanner5m agoHealthyidle · feeder empty",
-       "tag": "button",
-       "top": 553,
-       "bottom": 631,
+       "top": 392,
+       "bottom": 470,
        "left": 850,
        "inFirstViewport": true,
-       "centreAt": 0.7,
+       "centreAt": 0.5,
        "pinnedToBottom": false,
        "primaryFill": false,
        "width": 378,
@@ -1810,34 +1657,34 @@
       {
        "what": "Syncthing21m agoStaleDegraded2 items out",
        "tag": "button",
-       "top": 643,
-       "bottom": 721,
+       "top": 482,
+       "bottom": 560,
        "left": 460,
        "inFirstViewport": true,
-       "centreAt": 0.8,
+       "centreAt": 0.6,
        "pinnedToBottom": false,
        "primaryFill": false,
        "width": 378,
        "height": 78
       },
       {
-       "what": "agent-engine.service6m agoHealthyactive ",
+       "what": "AI usage5m agoDegradedwsl2 unreachable: ",
        "tag": "button",
-       "top": 643,
-       "bottom": 721,
-       "left": 850,
+       "top": 604,
+       "bottom": 682,
+       "left": 460,
        "inFirstViewport": true,
-       "centreAt": 0.8,
+       "centreAt": 0.7,
        "pinnedToBottom": false,
        "primaryFill": false,
        "width": 378,
        "height": 78
       },
       {
-       "what": "session-tasks.service6m agoDownfailed (f",
+       "what": "supabase:examplefixtureref000110m agoUnr",
        "tag": "button",
-       "top": 733,
-       "bottom": 811,
+       "top": 726,
+       "bottom": 804,
        "left": 460,
        "inFirstViewport": true,
        "centreAt": 0.9,
@@ -1847,13 +1694,65 @@
        "height": 78
       },
       {
-       "what": "supabase:examplefixtureref000110m agoUnr",
+       "what": "reader-api6m agoHealthyproduction · depl",
        "tag": "button",
-       "top": 871,
-       "bottom": 949,
+       "top": 896,
+       "bottom": 974,
        "left": 460,
        "inFirstViewport": false,
        "centreAt": 1,
+       "pinnedToBottom": false,
+       "primaryFill": false,
+       "width": 378,
+       "height": 78
+      },
+      {
+       "what": "Disk /5m agoHealthy62% used",
+       "tag": "button",
+       "top": 1018,
+       "bottom": 1096,
+       "left": 460,
+       "inFirstViewport": false,
+       "centreAt": 1.2,
+       "pinnedToBottom": false,
+       "primaryFill": false,
+       "width": 378,
+       "height": 78
+      },
+      {
+       "what": "Uptime5m agoHealthyup 14d 0h",
+       "tag": "button",
+       "top": 1018,
+       "bottom": 1096,
+       "left": 850,
+       "inFirstViewport": false,
+       "centreAt": 1.2,
+       "pinnedToBottom": false,
+       "primaryFill": false,
+       "width": 378,
+       "height": 78
+      },
+      {
+       "what": "Scanner5m agoHealthyidle · feeder empty",
+       "tag": "button",
+       "top": 1108,
+       "bottom": 1186,
+       "left": 460,
+       "inFirstViewport": false,
+       "centreAt": 1.3,
+       "pinnedToBottom": false,
+       "primaryFill": false,
+       "width": 378,
+       "height": 78
+      },
+      {
+       "what": "agent-engine.service6m agoHealthyactive ",
+       "tag": "button",
+       "top": 1108,
+       "bottom": 1186,
+       "left": 850,
+       "inFirstViewport": false,
+       "centreAt": 1.3,
        "pinnedToBottom": false,
        "primaryFill": false,
        "width": 378,
@@ -1873,37 +1772,12 @@
        "--unreachable #fb923c",
        "--destructive #ff6467"
       ],
-      "statusColoured": 25,
-      "offToken": [
-       {
-        "colour": "#ffb900",
-        "family": "amber",
-        "count": 6,
-        "sample": "SPAN"
-       },
-       {
-        "colour": "#00d794",
-        "family": "green",
-        "count": 5,
-        "sample": "Healthy"
-       },
-       {
-        "colour": "#00d492",
-        "family": "green",
-        "count": 5,
-        "sample": "SPAN"
-       },
-       {
-        "colour": "#ffbc00",
-        "family": "amber",
-        "count": 3,
-        "sample": "Degraded"
-       }
-      ],
+      "statusColoured": 16,
+      "offToken": [],
       "colourOnly": 0,
       "colourOnlySamples": [],
-      "countsInHeadings": 0,
-      "progressText": 1,
+      "countsInHeadings": 2,
+      "progressText": 0,
       "usesSafeTokens": true,
       "progressElements": 0,
       "empties": []
@@ -1911,14 +1785,14 @@
      "reading": {
       "bodySize": 14,
       "lines": [],
-      "contrastChecked": 53,
+      "contrastChecked": 58,
       "contrastUnknown": 0,
       "contrastFails": [],
       "contrastFailCount": 0,
       "overflowX": -8,
       "runningAnimations": 0
      },
-     "textRuns": 53,
+     "textRuns": 58,
      "truncated": {
       "count": 1,
       "inRows": 1,
@@ -1948,7 +1822,7 @@
        },
        {
         "size": 14,
-        "chars": 51
+        "chars": 110
        },
        {
         "size": 13,
@@ -1956,7 +1830,7 @@
        },
        {
         "size": 12,
-        "chars": 217
+        "chars": 278
        }
       ],
       "largest": {
@@ -1969,59 +1843,103 @@
       "headings": [
        {
         "tag": "h2",
-        "text": "multi",
+        "text": "Needs attention 6",
         "size": 12,
         "weight": 500,
-        "top": 104
+        "top": 155
        },
        {
-        "tag": "h2",
+        "tag": "h3",
         "text": "cloudflare",
         "size": 12,
         "weight": 500,
-        "top": 258
+        "top": 187
        },
        {
-        "tag": "h2",
+        "tag": "h3",
         "text": "homelab",
         "size": 12,
         "weight": 500,
-        "top": 502
+        "top": 325
+       },
+       {
+        "tag": "h3",
+        "text": "multi",
+        "size": 12,
+        "weight": 500,
+        "top": 627
+       },
+       {
+        "tag": "h3",
+        "text": "supabase",
+        "size": 12,
+        "weight": 500,
+        "top": 765
        }
       ]
      },
      "rows": {
-      "count": 7,
+      "count": 10,
       "sample": [
        {
-        "height": 78,
+        "height": 122,
         "chips": 1,
         "chipTexts": [
-         "Healthy"
+         "Down"
         ],
         "colours": 1,
         "colourValues": [
-         "#009966"
+         "#c10007"
         ],
         "nested": 0,
         "titleWeight": 500,
         "titleSize": 14,
-        "titleText": "Disk /"
+        "titleText": "myargus"
+       },
+       {
+        "height": 122,
+        "chips": 1,
+        "chipTexts": [
+         "Degraded"
+        ],
+        "colours": 1,
+        "colourValues": [
+         "#8a5300"
+        ],
+        "nested": 0,
+        "titleWeight": 500,
+        "titleSize": 14,
+        "titleText": "AI usage"
+       },
+       {
+        "height": 106,
+        "chips": 1,
+        "chipTexts": [
+         "Unreachable"
+        ],
+        "colours": 1,
+        "colourValues": [
+         "#b04400"
+        ],
+        "nested": 0,
+        "titleWeight": 500,
+        "titleSize": 14,
+        "titleText": "supabase:examplefixtureref0001"
        },
        {
         "height": 78,
         "chips": 1,
         "chipTexts": [
-         "Healthy"
+         "Down"
         ],
         "colours": 1,
         "colourValues": [
-         "#009966"
+         "#c10007"
         ],
         "nested": 0,
         "titleWeight": 500,
         "titleSize": 14,
-        "titleText": "Uptime"
+        "titleText": "session-tasks.service"
        },
        {
         "height": 78,
@@ -2029,10 +1947,9 @@
         "chipTexts": [
          "Degraded"
         ],
-        "colours": 2,
+        "colours": 1,
         "colourValues": [
-         "#bc4a00",
-         "#bb4d00"
+         "#8a5300"
         ],
         "nested": 0,
         "titleWeight": 500,
@@ -2041,62 +1958,33 @@
        },
        {
         "height": 78,
-        "chips": 1,
-        "chipTexts": [
-         "Healthy"
-        ],
-        "colours": 1,
-        "colourValues": [
-         "#009966"
-        ],
-        "nested": 0,
-        "titleWeight": 500,
-        "titleSize": 14,
-        "titleText": "Scanner"
-       },
-       {
-        "height": 78,
         "chips": 2,
         "chipTexts": [
          "Stale",
          "Degraded"
         ],
-        "colours": 2,
+        "colours": 1,
         "colourValues": [
-         "#bc4a00",
-         "#bb4d00"
+         "#8a5300"
         ],
         "nested": 0,
         "titleWeight": 500,
         "titleSize": 14,
         "titleText": "Syncthing"
-       },
-       {
-        "height": 78,
-        "chips": 1,
-        "chipTexts": [
-         "Healthy"
-        ],
-        "colours": 1,
-        "colourValues": [
-         "#009966"
-        ],
-        "nested": 0,
-        "titleWeight": 500,
-        "titleSize": 14,
-        "titleText": "agent-engine.service"
        }
       ],
       "maxChips": 2,
-      "maxColours": 2,
+      "maxColours": 1,
       "nested": 0,
       "heights": [
-       78
+       78,
+       106,
+       122
       ],
       "titleWeightMax": 500
      },
      "interactive": {
-      "firstViewport": 8,
+      "firstViewport": 7,
       "measured": 12,
       "small": 0,
       "smallSample": [],
@@ -2118,36 +2006,23 @@
        "height": 44
       },
       {
-       "what": "AI usage5m agoDegradedwsl2 unreachable: ",
-       "tag": "button",
-       "top": 132,
-       "bottom": 226,
-       "left": 16,
-       "inFirstViewport": true,
-       "centreAt": 0.2,
-       "pinnedToBottom": false,
-       "primaryFill": false,
-       "width": 288,
-       "height": 94
-      },
-      {
        "what": "myargus6m agoDownLatest deployment (prod",
        "tag": "button",
-       "top": 286,
-       "bottom": 380,
+       "top": 215,
+       "bottom": 309,
        "left": 16,
        "inFirstViewport": true,
-       "centreAt": 0.4,
+       "centreAt": 0.3,
        "pinnedToBottom": false,
        "primaryFill": false,
        "width": 288,
        "height": 94
       },
       {
-       "what": "reader-api6m agoHealthyproduction · depl",
+       "what": "session-tasks.service6m agoDownfailed (f",
        "tag": "button",
-       "top": 392,
-       "bottom": 470,
+       "top": 353,
+       "bottom": 431,
        "left": 16,
        "inFirstViewport": true,
        "centreAt": 0.5,
@@ -2157,10 +2032,23 @@
        "height": 78
       },
       {
-       "what": "Disk /5m agoHealthy62% used",
+       "what": "Printer5m agoDegradedtoner-low",
        "tag": "button",
-       "top": 530,
-       "bottom": 608,
+       "top": 443,
+       "bottom": 521,
+       "left": 16,
+       "inFirstViewport": true,
+       "centreAt": 0.6,
+       "pinnedToBottom": false,
+       "primaryFill": false,
+       "width": 288,
+       "height": 78
+      },
+      {
+       "what": "Syncthing21m agoStaleDegraded2 items out",
+       "tag": "button",
+       "top": 533,
+       "bottom": 611,
        "left": 16,
        "inFirstViewport": true,
        "centreAt": 0.7,
@@ -2170,36 +2058,23 @@
        "height": 78
       },
       {
-       "what": "Uptime5m agoHealthyup 14d 0h",
+       "what": "AI usage5m agoDegradedwsl2 unreachable: ",
        "tag": "button",
-       "top": 620,
-       "bottom": 698,
+       "top": 655,
+       "bottom": 749,
        "left": 16,
        "inFirstViewport": true,
        "centreAt": 0.8,
        "pinnedToBottom": false,
        "primaryFill": false,
        "width": 288,
-       "height": 78
+       "height": 94
       },
       {
-       "what": "Printer5m agoDegradedtoner-low",
+       "what": "supabase:examplefixtureref000110m agoUnr",
        "tag": "button",
-       "top": 710,
-       "bottom": 788,
-       "left": 16,
-       "inFirstViewport": true,
-       "centreAt": 0.9,
-       "pinnedToBottom": false,
-       "primaryFill": false,
-       "width": 288,
-       "height": 78
-      },
-      {
-       "what": "Scanner5m agoHealthyidle · feeder empty",
-       "tag": "button",
-       "top": 800,
-       "bottom": 878,
+       "top": 793,
+       "bottom": 871,
        "left": 16,
        "inFirstViewport": false,
        "centreAt": 1,
@@ -2209,23 +2084,10 @@
        "height": 78
       },
       {
-       "what": "Syncthing21m agoStaleDegraded2 items out",
+       "what": "reader-api6m agoHealthyproduction · depl",
        "tag": "button",
-       "top": 890,
-       "bottom": 968,
-       "left": 16,
-       "inFirstViewport": false,
-       "centreAt": 1.1,
-       "pinnedToBottom": false,
-       "primaryFill": false,
-       "width": 288,
-       "height": 78
-      },
-      {
-       "what": "agent-engine.service6m agoHealthyactive ",
-       "tag": "button",
-       "top": 980,
-       "bottom": 1058,
+       "top": 963,
+       "bottom": 1041,
        "left": 16,
        "inFirstViewport": false,
        "centreAt": 1.2,
@@ -2235,10 +2097,10 @@
        "height": 78
       },
       {
-       "what": "session-tasks.service6m agoDownfailed (f",
+       "what": "Disk /5m agoHealthy62% used",
        "tag": "button",
-       "top": 1070,
-       "bottom": 1148,
+       "top": 1085,
+       "bottom": 1163,
        "left": 16,
        "inFirstViewport": false,
        "centreAt": 1.3,
@@ -2248,10 +2110,23 @@
        "height": 78
       },
       {
-       "what": "supabase:examplefixtureref000110m agoUnr",
+       "what": "Uptime5m agoHealthyup 14d 0h",
        "tag": "button",
-       "top": 1208,
-       "bottom": 1286,
+       "top": 1175,
+       "bottom": 1253,
+       "left": 16,
+       "inFirstViewport": false,
+       "centreAt": 1.4,
+       "pinnedToBottom": false,
+       "primaryFill": false,
+       "width": 288,
+       "height": 78
+      },
+      {
+       "what": "Scanner5m agoHealthyidle · feeder empty",
+       "tag": "button",
+       "top": 1265,
+       "bottom": 1343,
        "left": 16,
        "inFirstViewport": false,
        "centreAt": 1.5,
@@ -2259,10 +2134,23 @@
        "primaryFill": false,
        "width": 288,
        "height": 78
+      },
+      {
+       "what": "agent-engine.service6m agoHealthyactive ",
+       "tag": "button",
+       "top": 1355,
+       "bottom": 1433,
+       "left": 16,
+       "inFirstViewport": false,
+       "centreAt": 1.7,
+       "pinnedToBottom": false,
+       "primaryFill": false,
+       "width": 288,
+       "height": 78
       }
      ],
      "alphaSteps": [
-      0.15,
+      0.1,
       0.6,
       0.74
      ],
@@ -2274,113 +2162,42 @@
        "--unreachable #b04400",
        "--destructive #c10007"
       ],
-      "statusColoured": 25,
+      "statusColoured": 16,
       "offToken": [
        {
-        "colour": "#bb4d00",
+        "colour": "#894e00",
         "family": "amber",
-        "count": 6,
-        "sample": "SPAN"
-       },
-       {
-        "colour": "#009a65",
-        "family": "green",
-        "count": 5,
-        "sample": "Healthy"
-       },
-       {
-        "colour": "#009966",
-        "family": "green",
-        "count": 5,
-        "sample": "SPAN"
-       },
-       {
-        "colour": "#bc4a00",
-        "family": "red",
         "count": 3,
         "sample": "Degraded"
        }
       ],
       "colourOnly": 0,
       "colourOnlySamples": [],
-      "countsInHeadings": 0,
-      "progressText": 1,
+      "countsInHeadings": 2,
+      "progressText": 0,
       "usesSafeTokens": true,
       "progressElements": 0,
       "empties": []
      },
      "reading": {
-      "bodySize": 12,
+      "bodySize": 14,
       "lines": [],
-      "contrastChecked": 50,
+      "contrastChecked": 55,
       "contrastUnknown": 0,
-      "contrastFails": [
-       {
-        "text": "Degraded",
-        "ratio": 3.8,
-        "size": 13,
-        "colour": "#bb4d00",
-        "on": "#ecddd3"
-       },
-       {
-        "text": "Healthy",
-        "ratio": 2.86,
-        "size": 13,
-        "colour": "#009966",
-        "on": "#d0e9e2"
-       },
-       {
-        "text": "Healthy",
-        "ratio": 2.86,
-        "size": 13,
-        "colour": "#009966",
-        "on": "#d0e9e2"
-       },
-       {
-        "text": "Healthy",
-        "ratio": 2.86,
-        "size": 13,
-        "colour": "#009966",
-        "on": "#d0e9e2"
-       },
-       {
-        "text": "Degraded",
-        "ratio": 3.8,
-        "size": 13,
-        "colour": "#bb4d00",
-        "on": "#ecddd3"
-       },
-       {
-        "text": "Healthy",
-        "ratio": 2.86,
-        "size": 13,
-        "colour": "#009966",
-        "on": "#d0e9e2"
-       },
-       {
-        "text": "Degraded",
-        "ratio": 3.8,
-        "size": 13,
-        "colour": "#bb4d00",
-        "on": "#ecddd3"
-       },
-       {
-        "text": "Healthy",
-        "ratio": 2.86,
-        "size": 13,
-        "colour": "#009966",
-        "on": "#d0e9e2"
-       }
-      ],
-      "contrastFailCount": 8,
+      "contrastFails": [],
+      "contrastFailCount": 0,
       "overflowX": 0,
       "runningAnimations": 0
      },
-     "textRuns": 50,
+     "textRuns": 55,
      "truncated": {
-      "count": 0,
-      "inRows": 0,
-      "sample": []
+      "count": 3,
+      "inRows": 3,
+      "sample": [
+       "session-tasks.service (78% shown)",
+       "Syncthing (33% shown)",
+       "supabase:examplefixtureref0001 (27% shown)"
+      ]
      },
      "covered": {
       "runs": 0,
@@ -2404,7 +2221,7 @@
        },
        {
         "size": 14,
-        "chars": 51
+        "chars": 110
        },
        {
         "size": 13,
@@ -2412,7 +2229,7 @@
        },
        {
         "size": 12,
-        "chars": 236
+        "chars": 278
        }
       ],
       "largest": {
@@ -2425,59 +2242,103 @@
       "headings": [
        {
         "tag": "h2",
-        "text": "multi",
+        "text": "Needs attention 6",
         "size": 12,
         "weight": 500,
-        "top": 104
+        "top": 155
        },
        {
-        "tag": "h2",
+        "tag": "h3",
         "text": "cloudflare",
         "size": 12,
         "weight": 500,
-        "top": 242
+        "top": 187
        },
        {
-        "tag": "h2",
+        "tag": "h3",
         "text": "homelab",
         "size": 12,
         "weight": 500,
-        "top": 470
+        "top": 309
+       },
+       {
+        "tag": "h3",
+        "text": "multi",
+        "size": 12,
+        "weight": 500,
+        "top": 611
+       },
+       {
+        "tag": "h3",
+        "text": "supabase",
+        "size": 12,
+        "weight": 500,
+        "top": 733
        }
       ]
      },
      "rows": {
-      "count": 7,
+      "count": 10,
       "sample": [
        {
-        "height": 78,
+        "height": 106,
         "chips": 1,
         "chipTexts": [
-         "Healthy"
+         "Down"
         ],
         "colours": 1,
         "colourValues": [
-         "#009966"
+         "#c10007"
         ],
         "nested": 0,
         "titleWeight": 500,
         "titleSize": 14,
-        "titleText": "Disk /"
+        "titleText": "myargus"
+       },
+       {
+        "height": 106,
+        "chips": 1,
+        "chipTexts": [
+         "Degraded"
+        ],
+        "colours": 1,
+        "colourValues": [
+         "#8a5300"
+        ],
+        "nested": 0,
+        "titleWeight": 500,
+        "titleSize": 14,
+        "titleText": "AI usage"
+       },
+       {
+        "height": 106,
+        "chips": 1,
+        "chipTexts": [
+         "Unreachable"
+        ],
+        "colours": 1,
+        "colourValues": [
+         "#b04400"
+        ],
+        "nested": 0,
+        "titleWeight": 500,
+        "titleSize": 14,
+        "titleText": "supabase:examplefixtureref0001"
        },
        {
         "height": 78,
         "chips": 1,
         "chipTexts": [
-         "Healthy"
+         "Down"
         ],
         "colours": 1,
         "colourValues": [
-         "#009966"
+         "#c10007"
         ],
         "nested": 0,
         "titleWeight": 500,
         "titleSize": 14,
-        "titleText": "Uptime"
+        "titleText": "session-tasks.service"
        },
        {
         "height": 78,
@@ -2485,10 +2346,9 @@
         "chipTexts": [
          "Degraded"
         ],
-        "colours": 2,
+        "colours": 1,
         "colourValues": [
-         "#bc4a00",
-         "#bb4d00"
+         "#8a5300"
         ],
         "nested": 0,
         "titleWeight": 500,
@@ -2497,62 +2357,32 @@
        },
        {
         "height": 78,
-        "chips": 1,
-        "chipTexts": [
-         "Healthy"
-        ],
-        "colours": 1,
-        "colourValues": [
-         "#009966"
-        ],
-        "nested": 0,
-        "titleWeight": 500,
-        "titleSize": 14,
-        "titleText": "Scanner"
-       },
-       {
-        "height": 78,
         "chips": 2,
         "chipTexts": [
          "Stale",
          "Degraded"
         ],
-        "colours": 2,
+        "colours": 1,
         "colourValues": [
-         "#bc4a00",
-         "#bb4d00"
+         "#8a5300"
         ],
         "nested": 0,
         "titleWeight": 500,
         "titleSize": 14,
         "titleText": "Syncthing"
-       },
-       {
-        "height": 78,
-        "chips": 1,
-        "chipTexts": [
-         "Healthy"
-        ],
-        "colours": 1,
-        "colourValues": [
-         "#009966"
-        ],
-        "nested": 0,
-        "titleWeight": 500,
-        "titleSize": 14,
-        "titleText": "agent-engine.service"
        }
       ],
       "maxChips": 2,
-      "maxColours": 2,
+      "maxColours": 1,
       "nested": 0,
       "heights": [
-       78
+       78,
+       106
       ],
       "titleWeightMax": 500
      },
      "interactive": {
-      "firstViewport": 8,
+      "firstViewport": 7,
       "measured": 12,
       "small": 0,
       "smallSample": [],
@@ -2574,23 +2404,23 @@
        "height": 44
       },
       {
-       "what": "AI usage5m agoDegradedwsl2 unreachable: ",
+       "what": "myargus6m agoDownLatest deployment (prod",
        "tag": "button",
-       "top": 132,
-       "bottom": 210,
+       "top": 215,
+       "bottom": 293,
        "left": 16,
        "inFirstViewport": true,
-       "centreAt": 0.2,
+       "centreAt": 0.3,
        "pinnedToBottom": false,
        "primaryFill": false,
        "width": 358,
        "height": 78
       },
       {
-       "what": "myargus6m agoDownLatest deployment (prod",
+       "what": "session-tasks.service6m agoDownfailed (f",
        "tag": "button",
-       "top": 270,
-       "bottom": 348,
+       "top": 337,
+       "bottom": 415,
        "left": 16,
        "inFirstViewport": true,
        "centreAt": 0.4,
@@ -2600,23 +2430,10 @@
        "height": 78
       },
       {
-       "what": "reader-api6m agoHealthyproduction · depl",
+       "what": "Printer5m agoDegradedtoner-low",
        "tag": "button",
-       "top": 360,
-       "bottom": 438,
-       "left": 16,
-       "inFirstViewport": true,
-       "centreAt": 0.5,
-       "pinnedToBottom": false,
-       "primaryFill": false,
-       "width": 358,
-       "height": 78
-      },
-      {
-       "what": "Disk /5m agoHealthy62% used",
-       "tag": "button",
-       "top": 498,
-       "bottom": 576,
+       "top": 427,
+       "bottom": 505,
        "left": 16,
        "inFirstViewport": true,
        "centreAt": 0.6,
@@ -2626,10 +2443,10 @@
        "height": 78
       },
       {
-       "what": "Uptime5m agoHealthyup 14d 0h",
+       "what": "Syncthing21m agoStaleDegraded2 items out",
        "tag": "button",
-       "top": 588,
-       "bottom": 666,
+       "top": 517,
+       "bottom": 595,
        "left": 16,
        "inFirstViewport": true,
        "centreAt": 0.7,
@@ -2639,10 +2456,10 @@
        "height": 78
       },
       {
-       "what": "Printer5m agoDegradedtoner-low",
+       "what": "AI usage5m agoDegradedwsl2 unreachable: ",
        "tag": "button",
-       "top": 678,
-       "bottom": 756,
+       "top": 639,
+       "bottom": 717,
        "left": 16,
        "inFirstViewport": true,
        "centreAt": 0.8,
@@ -2652,23 +2469,23 @@
        "height": 78
       },
       {
-       "what": "Scanner5m agoHealthyidle · feeder empty",
+       "what": "supabase:examplefixtureref000110m agoUnr",
        "tag": "button",
-       "top": 768,
-       "bottom": 846,
+       "top": 761,
+       "bottom": 839,
        "left": 16,
-       "inFirstViewport": false,
-       "centreAt": 1,
+       "inFirstViewport": true,
+       "centreAt": 0.9,
        "pinnedToBottom": false,
        "primaryFill": false,
        "width": 358,
        "height": 78
       },
       {
-       "what": "Syncthing21m agoStaleDegraded2 items out",
+       "what": "reader-api6m agoHealthyproduction · depl",
        "tag": "button",
-       "top": 858,
-       "bottom": 936,
+       "top": 931,
+       "bottom": 1009,
        "left": 16,
        "inFirstViewport": false,
        "centreAt": 1.1,
@@ -2678,23 +2495,10 @@
        "height": 78
       },
       {
-       "what": "agent-engine.service6m agoHealthyactive ",
+       "what": "Disk /5m agoHealthy62% used",
        "tag": "button",
-       "top": 948,
-       "bottom": 1026,
-       "left": 16,
-       "inFirstViewport": false,
-       "centreAt": 1.2,
-       "pinnedToBottom": false,
-       "primaryFill": false,
-       "width": 358,
-       "height": 78
-      },
-      {
-       "what": "session-tasks.service6m agoDownfailed (f",
-       "tag": "button",
-       "top": 1038,
-       "bottom": 1116,
+       "top": 1053,
+       "bottom": 1131,
        "left": 16,
        "inFirstViewport": false,
        "centreAt": 1.3,
@@ -2704,10 +2508,10 @@
        "height": 78
       },
       {
-       "what": "supabase:examplefixtureref000110m agoUnr",
+       "what": "Uptime5m agoHealthyup 14d 0h",
        "tag": "button",
-       "top": 1176,
-       "bottom": 1254,
+       "top": 1143,
+       "bottom": 1221,
        "left": 16,
        "inFirstViewport": false,
        "centreAt": 1.4,
@@ -2715,10 +2519,36 @@
        "primaryFill": false,
        "width": 358,
        "height": 78
+      },
+      {
+       "what": "Scanner5m agoHealthyidle · feeder empty",
+       "tag": "button",
+       "top": 1233,
+       "bottom": 1311,
+       "left": 16,
+       "inFirstViewport": false,
+       "centreAt": 1.5,
+       "pinnedToBottom": false,
+       "primaryFill": false,
+       "width": 358,
+       "height": 78
+      },
+      {
+       "what": "agent-engine.service6m agoHealthyactive ",
+       "tag": "button",
+       "top": 1323,
+       "bottom": 1401,
+       "left": 16,
+       "inFirstViewport": false,
+       "centreAt": 1.6,
+       "pinnedToBottom": false,
+       "primaryFill": false,
+       "width": 358,
+       "height": 78
       }
      ],
      "alphaSteps": [
-      0.15,
+      0.1,
       0.6,
       0.74
      ],
@@ -2730,113 +2560,40 @@
        "--unreachable #b04400",
        "--destructive #c10007"
       ],
-      "statusColoured": 25,
+      "statusColoured": 16,
       "offToken": [
        {
-        "colour": "#bb4d00",
+        "colour": "#894e00",
         "family": "amber",
-        "count": 6,
-        "sample": "SPAN"
-       },
-       {
-        "colour": "#009a65",
-        "family": "green",
-        "count": 5,
-        "sample": "Healthy"
-       },
-       {
-        "colour": "#009966",
-        "family": "green",
-        "count": 5,
-        "sample": "SPAN"
-       },
-       {
-        "colour": "#bc4a00",
-        "family": "red",
         "count": 3,
         "sample": "Degraded"
        }
       ],
       "colourOnly": 0,
       "colourOnlySamples": [],
-      "countsInHeadings": 0,
-      "progressText": 1,
+      "countsInHeadings": 2,
+      "progressText": 0,
       "usesSafeTokens": true,
       "progressElements": 0,
       "empties": []
      },
      "reading": {
-      "bodySize": 12,
+      "bodySize": 14,
       "lines": [],
-      "contrastChecked": 50,
+      "contrastChecked": 55,
       "contrastUnknown": 0,
-      "contrastFails": [
-       {
-        "text": "Degraded",
-        "ratio": 3.8,
-        "size": 13,
-        "colour": "#bb4d00",
-        "on": "#ecddd3"
-       },
-       {
-        "text": "Healthy",
-        "ratio": 2.86,
-        "size": 13,
-        "colour": "#009966",
-        "on": "#d0e9e2"
-       },
-       {
-        "text": "Healthy",
-        "ratio": 2.86,
-        "size": 13,
-        "colour": "#009966",
-        "on": "#d0e9e2"
-       },
-       {
-        "text": "Healthy",
-        "ratio": 2.86,
-        "size": 13,
-        "colour": "#009966",
-        "on": "#d0e9e2"
-       },
-       {
-        "text": "Degraded",
-        "ratio": 3.8,
-        "size": 13,
-        "colour": "#bb4d00",
-        "on": "#ecddd3"
-       },
-       {
-        "text": "Healthy",
-        "ratio": 2.86,
-        "size": 13,
-        "colour": "#009966",
-        "on": "#d0e9e2"
-       },
-       {
-        "text": "Degraded",
-        "ratio": 3.8,
-        "size": 13,
-        "colour": "#bb4d00",
-        "on": "#ecddd3"
-       },
-       {
-        "text": "Healthy",
-        "ratio": 2.86,
-        "size": 13,
-        "colour": "#009966",
-        "on": "#d0e9e2"
-       }
-      ],
-      "contrastFailCount": 8,
+      "contrastFails": [],
+      "contrastFailCount": 0,
       "overflowX": 0,
       "runningAnimations": 0
      },
-     "textRuns": 50,
+     "textRuns": 55,
      "truncated": {
-      "count": 0,
-      "inRows": 0,
-      "sample": []
+      "count": 1,
+      "inRows": 1,
+      "sample": [
+       "supabase:examplefixtureref0001 (60% shown)"
+      ]
      },
      "covered": {
       "runs": 0,
@@ -2860,7 +2617,7 @@
        },
        {
         "size": 14,
-        "chars": 51
+        "chars": 110
        },
        {
         "size": 13,
@@ -2868,7 +2625,7 @@
        },
        {
         "size": 12,
-        "chars": 236
+        "chars": 278
        }
       ],
       "largest": {
@@ -2881,59 +2638,103 @@
       "headings": [
        {
         "tag": "h2",
-        "text": "multi",
+        "text": "Needs attention 6",
         "size": 12,
         "weight": 500,
-        "top": 104
+        "top": 155
        },
        {
-        "tag": "h2",
+        "tag": "h3",
         "text": "cloudflare",
         "size": 12,
         "weight": 500,
-        "top": 242
+        "top": 187
        },
        {
-        "tag": "h2",
+        "tag": "h3",
         "text": "homelab",
         "size": 12,
         "weight": 500,
-        "top": 470
+        "top": 309
+       },
+       {
+        "tag": "h3",
+        "text": "multi",
+        "size": 12,
+        "weight": 500,
+        "top": 611
+       },
+       {
+        "tag": "h3",
+        "text": "supabase",
+        "size": 12,
+        "weight": 500,
+        "top": 733
        }
       ]
      },
      "rows": {
-      "count": 7,
+      "count": 10,
       "sample": [
        {
-        "height": 78,
+        "height": 106,
         "chips": 1,
         "chipTexts": [
-         "Healthy"
+         "Down"
         ],
         "colours": 1,
         "colourValues": [
-         "#009966"
+         "#c10007"
         ],
         "nested": 0,
         "titleWeight": 500,
         "titleSize": 14,
-        "titleText": "Disk /"
+        "titleText": "myargus"
+       },
+       {
+        "height": 106,
+        "chips": 1,
+        "chipTexts": [
+         "Degraded"
+        ],
+        "colours": 1,
+        "colourValues": [
+         "#8a5300"
+        ],
+        "nested": 0,
+        "titleWeight": 500,
+        "titleSize": 14,
+        "titleText": "AI usage"
+       },
+       {
+        "height": 106,
+        "chips": 1,
+        "chipTexts": [
+         "Unreachable"
+        ],
+        "colours": 1,
+        "colourValues": [
+         "#b04400"
+        ],
+        "nested": 0,
+        "titleWeight": 500,
+        "titleSize": 14,
+        "titleText": "supabase:examplefixtureref0001"
        },
        {
         "height": 78,
         "chips": 1,
         "chipTexts": [
-         "Healthy"
+         "Down"
         ],
         "colours": 1,
         "colourValues": [
-         "#009966"
+         "#c10007"
         ],
         "nested": 0,
         "titleWeight": 500,
         "titleSize": 14,
-        "titleText": "Uptime"
+        "titleText": "session-tasks.service"
        },
        {
         "height": 78,
@@ -2941,10 +2742,9 @@
         "chipTexts": [
          "Degraded"
         ],
-        "colours": 2,
+        "colours": 1,
         "colourValues": [
-         "#bc4a00",
-         "#bb4d00"
+         "#8a5300"
         ],
         "nested": 0,
         "titleWeight": 500,
@@ -2953,62 +2753,32 @@
        },
        {
         "height": 78,
-        "chips": 1,
-        "chipTexts": [
-         "Healthy"
-        ],
-        "colours": 1,
-        "colourValues": [
-         "#009966"
-        ],
-        "nested": 0,
-        "titleWeight": 500,
-        "titleSize": 14,
-        "titleText": "Scanner"
-       },
-       {
-        "height": 78,
         "chips": 2,
         "chipTexts": [
          "Stale",
          "Degraded"
         ],
-        "colours": 2,
+        "colours": 1,
         "colourValues": [
-         "#bc4a00",
-         "#bb4d00"
+         "#8a5300"
         ],
         "nested": 0,
         "titleWeight": 500,
         "titleSize": 14,
         "titleText": "Syncthing"
-       },
-       {
-        "height": 78,
-        "chips": 1,
-        "chipTexts": [
-         "Healthy"
-        ],
-        "colours": 1,
-        "colourValues": [
-         "#009966"
-        ],
-        "nested": 0,
-        "titleWeight": 500,
-        "titleSize": 14,
-        "titleText": "agent-engine.service"
        }
       ],
       "maxChips": 2,
-      "maxColours": 2,
+      "maxColours": 1,
       "nested": 0,
       "heights": [
-       78
+       78,
+       106
       ],
       "titleWeightMax": 500
      },
      "interactive": {
-      "firstViewport": 8,
+      "firstViewport": 7,
       "measured": 12,
       "small": 0,
       "smallSample": [],
@@ -3030,23 +2800,23 @@
        "height": 44
       },
       {
-       "what": "AI usage5m agoDegradedwsl2 unreachable: ",
+       "what": "myargus6m agoDownLatest deployment (prod",
        "tag": "button",
-       "top": 132,
-       "bottom": 210,
+       "top": 215,
+       "bottom": 293,
        "left": 16,
        "inFirstViewport": true,
-       "centreAt": 0.2,
+       "centreAt": 0.3,
        "pinnedToBottom": false,
        "primaryFill": false,
        "width": 358,
        "height": 78
       },
       {
-       "what": "myargus6m agoDownLatest deployment (prod",
+       "what": "session-tasks.service6m agoDownfailed (f",
        "tag": "button",
-       "top": 270,
-       "bottom": 348,
+       "top": 337,
+       "bottom": 415,
        "left": 16,
        "inFirstViewport": true,
        "centreAt": 0.4,
@@ -3056,23 +2826,10 @@
        "height": 78
       },
       {
-       "what": "reader-api6m agoHealthyproduction · depl",
+       "what": "Printer5m agoDegradedtoner-low",
        "tag": "button",
-       "top": 360,
-       "bottom": 438,
-       "left": 16,
-       "inFirstViewport": true,
-       "centreAt": 0.5,
-       "pinnedToBottom": false,
-       "primaryFill": false,
-       "width": 358,
-       "height": 78
-      },
-      {
-       "what": "Disk /5m agoHealthy62% used",
-       "tag": "button",
-       "top": 498,
-       "bottom": 576,
+       "top": 427,
+       "bottom": 505,
        "left": 16,
        "inFirstViewport": true,
        "centreAt": 0.6,
@@ -3082,10 +2839,10 @@
        "height": 78
       },
       {
-       "what": "Uptime5m agoHealthyup 14d 0h",
+       "what": "Syncthing21m agoStaleDegraded2 items out",
        "tag": "button",
-       "top": 588,
-       "bottom": 666,
+       "top": 517,
+       "bottom": 595,
        "left": 16,
        "inFirstViewport": true,
        "centreAt": 0.7,
@@ -3095,10 +2852,10 @@
        "height": 78
       },
       {
-       "what": "Printer5m agoDegradedtoner-low",
+       "what": "AI usage5m agoDegradedwsl2 unreachable: ",
        "tag": "button",
-       "top": 678,
-       "bottom": 756,
+       "top": 639,
+       "bottom": 717,
        "left": 16,
        "inFirstViewport": true,
        "centreAt": 0.8,
@@ -3108,23 +2865,23 @@
        "height": 78
       },
       {
-       "what": "Scanner5m agoHealthyidle · feeder empty",
+       "what": "supabase:examplefixtureref000110m agoUnr",
        "tag": "button",
-       "top": 768,
-       "bottom": 846,
+       "top": 761,
+       "bottom": 839,
        "left": 16,
-       "inFirstViewport": false,
-       "centreAt": 1,
+       "inFirstViewport": true,
+       "centreAt": 0.9,
        "pinnedToBottom": false,
        "primaryFill": false,
        "width": 358,
        "height": 78
       },
       {
-       "what": "Syncthing21m agoStaleDegraded2 items out",
+       "what": "reader-api6m agoHealthyproduction · depl",
        "tag": "button",
-       "top": 858,
-       "bottom": 936,
+       "top": 931,
+       "bottom": 1009,
        "left": 16,
        "inFirstViewport": false,
        "centreAt": 1.1,
@@ -3134,23 +2891,10 @@
        "height": 78
       },
       {
-       "what": "agent-engine.service6m agoHealthyactive ",
+       "what": "Disk /5m agoHealthy62% used",
        "tag": "button",
-       "top": 948,
-       "bottom": 1026,
-       "left": 16,
-       "inFirstViewport": false,
-       "centreAt": 1.2,
-       "pinnedToBottom": false,
-       "primaryFill": false,
-       "width": 358,
-       "height": 78
-      },
-      {
-       "what": "session-tasks.service6m agoDownfailed (f",
-       "tag": "button",
-       "top": 1038,
-       "bottom": 1116,
+       "top": 1053,
+       "bottom": 1131,
        "left": 16,
        "inFirstViewport": false,
        "centreAt": 1.3,
@@ -3160,10 +2904,10 @@
        "height": 78
       },
       {
-       "what": "supabase:examplefixtureref000110m agoUnr",
+       "what": "Uptime5m agoHealthyup 14d 0h",
        "tag": "button",
-       "top": 1176,
-       "bottom": 1254,
+       "top": 1143,
+       "bottom": 1221,
        "left": 16,
        "inFirstViewport": false,
        "centreAt": 1.4,
@@ -3171,10 +2915,36 @@
        "primaryFill": false,
        "width": 358,
        "height": 78
+      },
+      {
+       "what": "Scanner5m agoHealthyidle · feeder empty",
+       "tag": "button",
+       "top": 1233,
+       "bottom": 1311,
+       "left": 16,
+       "inFirstViewport": false,
+       "centreAt": 1.5,
+       "pinnedToBottom": false,
+       "primaryFill": false,
+       "width": 358,
+       "height": 78
+      },
+      {
+       "what": "agent-engine.service6m agoHealthyactive ",
+       "tag": "button",
+       "top": 1323,
+       "bottom": 1401,
+       "left": 16,
+       "inFirstViewport": false,
+       "centreAt": 1.6,
+       "pinnedToBottom": false,
+       "primaryFill": false,
+       "width": 358,
+       "height": 78
       }
      ],
      "alphaSteps": [
-      0.15,
+      0.1,
       0.6,
       0.74
      ],
@@ -3186,113 +2956,40 @@
        "--unreachable #b04400",
        "--destructive #c10007"
       ],
-      "statusColoured": 25,
+      "statusColoured": 16,
       "offToken": [
        {
-        "colour": "#bb4d00",
+        "colour": "#894e00",
         "family": "amber",
-        "count": 6,
-        "sample": "SPAN"
-       },
-       {
-        "colour": "#009a65",
-        "family": "green",
-        "count": 5,
-        "sample": "Healthy"
-       },
-       {
-        "colour": "#009966",
-        "family": "green",
-        "count": 5,
-        "sample": "SPAN"
-       },
-       {
-        "colour": "#bc4a00",
-        "family": "red",
         "count": 3,
         "sample": "Degraded"
        }
       ],
       "colourOnly": 0,
       "colourOnlySamples": [],
-      "countsInHeadings": 0,
-      "progressText": 1,
+      "countsInHeadings": 2,
+      "progressText": 0,
       "usesSafeTokens": true,
       "progressElements": 0,
       "empties": []
      },
      "reading": {
-      "bodySize": 12,
+      "bodySize": 14,
       "lines": [],
-      "contrastChecked": 50,
+      "contrastChecked": 55,
       "contrastUnknown": 0,
-      "contrastFails": [
-       {
-        "text": "Degraded",
-        "ratio": 3.8,
-        "size": 13,
-        "colour": "#bb4d00",
-        "on": "#ecddd3"
-       },
-       {
-        "text": "Healthy",
-        "ratio": 2.86,
-        "size": 13,
-        "colour": "#009966",
-        "on": "#d0e9e2"
-       },
-       {
-        "text": "Healthy",
-        "ratio": 2.86,
-        "size": 13,
-        "colour": "#009966",
-        "on": "#d0e9e2"
-       },
-       {
-        "text": "Healthy",
-        "ratio": 2.86,
-        "size": 13,
-        "colour": "#009966",
-        "on": "#d0e9e2"
-       },
-       {
-        "text": "Degraded",
-        "ratio": 3.8,
-        "size": 13,
-        "colour": "#bb4d00",
-        "on": "#ecddd3"
-       },
-       {
-        "text": "Healthy",
-        "ratio": 2.86,
-        "size": 13,
-        "colour": "#009966",
-        "on": "#d0e9e2"
-       },
-       {
-        "text": "Degraded",
-        "ratio": 3.8,
-        "size": 13,
-        "colour": "#bb4d00",
-        "on": "#ecddd3"
-       },
-       {
-        "text": "Healthy",
-        "ratio": 2.86,
-        "size": 13,
-        "colour": "#009966",
-        "on": "#d0e9e2"
-       }
-      ],
-      "contrastFailCount": 8,
+      "contrastFails": [],
+      "contrastFailCount": 0,
       "overflowX": 0,
       "runningAnimations": 0
      },
-     "textRuns": 50,
+     "textRuns": 55,
      "truncated": {
-      "count": 0,
-      "inRows": 0,
-      "sample": []
+      "count": 1,
+      "inRows": 1,
+      "sample": [
+       "supabase:examplefixtureref0001 (60% shown)"
+      ]
      },
      "covered": {
       "runs": 0,
@@ -3303,7 +3000,7 @@
      "url": "/",
      "underInsets": [
       "Watchtower",
-      "Scanner5m agoHealthyidle · fee"
+      "supabase:examplefixtureref0001"
      ]
     }
    }
