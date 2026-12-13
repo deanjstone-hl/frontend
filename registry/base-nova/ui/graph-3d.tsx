@@ -16,6 +16,7 @@ import {
   type MappedNode,
 } from "@/lib/graph-3d-core"
 import type { GraphEngine, GraphHover } from "@/lib/graph-3d-engine"
+import { isWebGLSupported } from "@/lib/webgl-support"
 
 export type { Graph3DLink, Graph3DNode, Graph3DTone }
 
@@ -109,9 +110,14 @@ function Graph3D({
   React.useEffect(() => {
     const container = containerRef.current
     if (!container) return
+    setHover(null)
+    if (!isWebGLSupported()) {
+      console.warn("graph-3d: WebGL is unavailable in this browser")
+      setStatus("error")
+      return
+    }
     let cancelled = false
     setStatus("loading")
-    setHover(null)
 
     // three.js and d3-force-3d load here, so they stay out of the first bundle.
     import("@/lib/graph-3d-engine")
@@ -135,7 +141,7 @@ function Graph3D({
       })
       .catch((error: unknown) => {
         if (cancelled) return
-        console.error("graph-3d: could not start the WebGL renderer", error)
+        console.warn("graph-3d: could not start the WebGL renderer", error)
         setStatus("error")
       })
 

@@ -2706,7 +2706,8 @@
       "description": "A 3D force-directed graph as a slowly turning orb: orbit, zoom, hover tooltip, click to focus, highlight, theme-token colours and a reduced-motion path. three.js is lazy-loaded.",
       "registryDependencies": [
         "deanjstone/frontend/graph-3d-core",
-        "deanjstone/frontend/graph-3d-engine"
+        "deanjstone/frontend/graph-3d-engine",
+        "deanjstone/frontend/webgl-support"
       ],
       "dependencies": [
         "cn@^0.5.0"
@@ -2748,6 +2749,16 @@
       "files": [
         {
           "path": "registry/lib/graph-3d-core.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "webgl-support",
+      "type": "registry:lib",
+      "files": [
+        {
+          "path": "registry/lib/webgl-support.ts",
           "type": "registry:lib"
         }
       ]

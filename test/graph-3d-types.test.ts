@@ -37,6 +37,7 @@ describe("graph-3d as a strict consumer typechecks it", () => {
           join(root, "registry/base-nova/ui/graph-3d.tsx"),
           join(root, "registry/lib/graph-3d-core.ts"),
           join(root, "registry/lib/graph-3d-engine.ts"),
+          join(root, "registry/lib/webgl-support.ts"),
           join(root, "registry/lib/d3-force-3d.d.ts"),
         ],
       }

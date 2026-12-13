@@ -1,0 +1,12 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "webgl-support",
+  "files": [
+    {
+      "path": "registry/lib/webgl-support.ts",
+      "content": "// Browser WebGL 2 probe for components backed by three.js (e.g. `graph-3d`).\n// Probing before the lazy engine import lets the component fall back cleanly\n// without loading three.js or triggering `THREE.WebGLRenderer`'s console.error\n// where there is no GPU (such as headless Chromium in CI).\n\nexport type ProbeContext = {\n  getExtension?: (name: \"WEBGL_lose_context\") => { loseContext: () => void } | null\n}\n\nexport type ProbeCanvas = {\n  getContext: (contextId: \"webgl2\") => ProbeContext | null\n}\n\n/**\n * Returns whether the current environment can create a WebGL 2 context — the\n * context `THREE.WebGLRenderer` requires. Releases the probe context immediately\n * via `WEBGL_lose_context` so repeated checks do not exhaust browser context limits.\n *\n * Accepts an optional `createCanvas` factory for environments or tests that supply\n * their own probe surface; defaults to `document.createElement(\"canvas\")` when\n * `document` and `WebGL2RenderingContext` are present.\n */\nexport function isWebGLSupported(createCanvas?: () => ProbeCanvas | null): boolean {\n  let context: ProbeContext | null\n  try {\n    const canvas = createCanvas\n      ? createCanvas()\n      : typeof document !== \"undefined\" && typeof WebGL2RenderingContext !== \"undefined\"\n        ? document.createElement(\"canvas\")\n        : null\n    if (!canvas || typeof canvas.getContext !== \"function\") return false\n    context = canvas.getContext(\"webgl2\")\n  } catch {\n    return false\n  }\n  if (!context) return false\n  try {\n    if (typeof context.getExtension === \"function\") {\n      context.getExtension(\"WEBGL_lose_context\")?.loseContext()\n    }\n  } catch {\n    return true\n  }\n  return true\n}\n",
+      "type": "registry:lib"
+    }
+  ],
+  "type": "registry:lib"
+}

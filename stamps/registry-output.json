@@ -7,9 +7,9 @@
     }
   },
   "input": {
-    "hash": "1606f8fd5f002ac639fa02fce749bcbf8549d59f7fbf45804463f90d0906a160",
+    "hash": "64512ab62713e421e0e22992acda519bec47466511a15bad6864246ff2a69cd4",
     "files": {
-      "registry.json": "ab99c412c44f4fca88e9041598abb8a509f3b1353cd8b999db6cc00ee078875f",
+      "registry.json": "110726148c560184dd97e209af0f33b4b37f1b0efdb775823b8e42b12dc3ada3",
       "registry/app-html-head/app-html-head.html": "d0a957059db004b4926d8aea3d7cfa4ff71912d6af71da2132971b449b6d8fa6",
       "registry/base-nova/blocks/app-shell.tsx": "c7d666bc38f225ee389ee2d359c634201d52fd0da9187ccd3d1495e815c2d658",
       "registry/base-nova/blocks/app-switcher.tsx": "4c580598f5b56f873dfae1dd418fdaf077c873f0ad7b69fa0d77a1180ffe20d6",
@@ -59,7 +59,7 @@
       "registry/base-nova/ui/dropdown-menu.tsx": "1f8aa642db6dc897a4dc444f7faad093e7b29ec4f87f98239336c56dbf7ff4c5",
       "registry/base-nova/ui/empty.tsx": "cf69e76f65199f2f6e322b74aa5974f3d921be75fbd06383c22425d9b0695af0",
       "registry/base-nova/ui/field.tsx": "4c8b716554f8772d6df9694213b48a8a29e4eb01b9ad98825f9c807d71c5ad85",
-      "registry/base-nova/ui/graph-3d.tsx": "c922ff0536b6305c81b0f18c6b6b3236c416d8b4218b204797b97d160b55c682",
+      "registry/base-nova/ui/graph-3d.tsx": "97d6d96cc24499d736bda2eb216bb003f7514f62e4f7edd21ad2714efb68640a",
       "registry/base-nova/ui/hover-card.tsx": "cfeb61061fca6e723f43c27628e32c64ac544bb4cb45068350a34278f253f7ff",
       "registry/base-nova/ui/input-group.tsx": "e737e06409d388a66e493e495f8f93b15052945f18eadfc2e95f04999c670452",
       "registry/base-nova/ui/input-otp.tsx": "816cf32899b8ec58b42d0facff1c86438ab765f45691f28541677df4c59098a0",
@@ -130,6 +130,7 @@
       "registry/lib/theme-preference.ts": "0eebe8d9a7b74eb7cff3876e377d62e41cf69f507803eec75ffbcb948164cc1d",
       "registry/lib/url-state.ts": "b72398b02a75e4a3b502f970ac03368b4b1cb99723406ba0314f3ae0dd28a3d6",
       "registry/lib/utils.ts": "14300d758170c270c75b057f38fedb3793a5920ea872f0477e29fb131185e8a7",
+      "registry/lib/webgl-support.ts": "e05dddfb0032a75078eaaf537bb6a58b2a062df3ceb2286ca314e299471a5fc5",
       "registry/links/link-check-config.mjs": "9d2f77a5af966b56aa8bc4c659c85e262136f296e44a1eb04e4ffabd149b42e9",
       "registry/links/link-check.sh": "f6d6cf39803c36c1cd4e4f237332cf049faff9a25c73c3c7f0508ef2f8616c84",
       "registry/links/link-check.yml": "e7cac80ade667a278f7ad1f5fd45444ef0e5ee7b15abb5bc7d53454294ecbd28",
@@ -138,7 +139,7 @@
     }
   },
   "output": {
-    "hash": "9401d63ded6f2ab6270509888a43f3efb1c34e3c668d9fad5dcaed5ea067fa51",
+    "hash": "cabd52d9dad4f8322c515d55147657bab5917209d1ffde2093a876d145195fd3",
     "files": {
       "r/accordion.json": "520dc8d11031fbc0f6064a4d40f51f0c4989c5a27cb7b62c3d02b923f9fae897",
       "r/alert-dialog.json": "19842157d20aecc58b2af6df11ab993c78f1c0c04ef5bba82bca00ceac0d5069",
@@ -183,7 +184,7 @@
       "r/font-preference.json": "c90e39661df566c62ef521b2261df03e8bac323413025c84ad748a8701c626f5",
       "r/graph-3d-core.json": "ba2224f6d682df921f82c33845669637dbbcd43a8c7a07d550f3b58fbb014fa0",
       "r/graph-3d-engine.json": "8da5296edf1b83600de450f2b21e5226c2e9a8deac8f6dac1181734d19b52d4b",
-      "r/graph-3d.json": "42e52bd93f4337a3b33abf83d9a8a45958db3c176114cac458af606f5e58e7a5",
+      "r/graph-3d.json": "952ea63bd739da9c03b14ff0d12bc78731336d38707c052a01ddd69b7ebafcec",
       "r/grouped-list.json": "295b75f7fa9e47b8cb20cf39a2c24dc008675caa45c465b85900322e23ba10ec",
       "r/highlighter.json": "a148f2e94cd5c7120886b7010d40b360857dee1a8576a8e8159d32d46ec14a48",
       "r/hover-card.json": "20ea506c970f72561207d22c1b9b340484293d80e665893a4d1f351a6d380d60",
@@ -223,7 +224,7 @@
       "r/progress.json": "8d8d699b62b87e2e5124ea685c2018aec742fd21c474cfcb16d2bb3fe26829a5",
       "r/questionnaire.json": "27ec82609e88adc9dc779f1cedb5daeb43c6f97ed5287460456bc1bdcca09e2d",
       "r/radio-group.json": "f2922d6c15f4ef0d2cce72e9f54a24bae003a1e2d7bc8428a906343ab4dc12e1",
-      "r/registry.json": "ab99c412c44f4fca88e9041598abb8a509f3b1353cd8b999db6cc00ee078875f",
+      "r/registry.json": "110726148c560184dd97e209af0f33b4b37f1b0efdb775823b8e42b12dc3ada3",
       "r/relative-time.json": "8c3d27e4b7adbe7792ae5d2bd6c6e4ee404bdcc32599155072619b044b71cd75",
       "r/resizable.json": "fc1573d9252be9858da1ed20283335430eebaed678e2ee3d12a30c4d32e0d1d6",
       "r/scroll-area.json": "efd67a64124fe47d323e5cef71e2cb96e617ebca2ea501228c0897ca4e4fecd3",
@@ -256,7 +257,8 @@
       "r/use-mobile.json": "b5a3fed72c7b377a10a9e4de020205343b42b7fc1695b854062a0fd828051a99",
       "r/use-online.json": "6d6ab0dcb22f06ddb85475b7b0a88c8b0a6a0756138d2d3284fd32342f009243",
       "r/use-theme-preference.json": "26b1fd163f45fb88592d0c4c0115fbcdb8b64e09dc5abf2a1182abeadf3091b8",
-      "r/utils.json": "0296c97867a8de38dc11a2b79a8bf7afb8d3489de1900d961faee7fcd08e66ee"
+      "r/utils.json": "0296c97867a8de38dc11a2b79a8bf7afb8d3489de1900d961faee7fcd08e66ee",
+      "r/webgl-support.json": "6d743c1b6642e840633b2dc8b37c05b7edb108c55ce2ff0d17e10ece37f9f75a"
     }
   },
   "pins": {
