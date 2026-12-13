@@ -11,6 +11,18 @@
 - Every new component: source file(s) under `registry/`, plus a matching `registry.json` entry, in the same commit — the two must never drift.
 - **UI SDK** (`@ui-sdk/core` and `@ui-sdk/react`, beta, exact-pinned, behind the registry components one item at a time): read `vendor/ui-sdk/skill/SKILL.md` and `vendor/ui-sdk/docs/llms.txt`, vendored from the pinned packages. Never run `npx skills add vercel-labs/ui` (unversioned GitHub read). A bump is `package.json`, `registry.json`, `pnpm install`, `pnpm vendor:ui-sdk`, `pnpm build:registry`. See README § Items on UI SDK.
 
+## UI and UX work
+
+For any UI or UX change to a registry component, token or consumer page, use the `design:*` skills from the `design@synced` plugin (enabled per `.claude/settings.json`):
+
+- `design:design-critique` for hierarchy, usability and consistency review.
+- `design:accessibility-review` (WCAG 2.1 AA) before handoff.
+- `design:ux-copy` for labels, errors, empty states and CTAs.
+- `design:design-system` when adding a token or pattern, so it matches the existing system.
+- `design:design-handoff` when a component is ready for a consumer to pull.
+
+If the harness is not Claude Code and cannot load the plugin, read the matching skill's checklist from the plugin if it is on disk, or do the same checks by hand against WCAG 2.1 AA and this file's architecture notes. Say in the PR which checks ran and which did not.
+
 ## Governance
 
 **Director-Agent workflow:** All non-trivial work is recorded as a GitHub issue (spec + AI implementation plan), gated on Director approval in chat. `.claude/tasks/` holds only pre-2026-07-18 history. Read `.claude/SYSTEM.md` before making any structural changes.
