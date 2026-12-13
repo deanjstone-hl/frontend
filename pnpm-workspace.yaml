@@ -4,3 +4,4 @@ minimumReleaseAgeExclude:
 
 overrides:
   js-yaml: 4.3.2
+  undici: 8.12.2
