@@ -9,6 +9,7 @@
     }
   },
   "enabledPlugins": {
-    "impeccable@impeccable": true
+    "impeccable@impeccable": true,
+    "design@synced": true
   }
 }
