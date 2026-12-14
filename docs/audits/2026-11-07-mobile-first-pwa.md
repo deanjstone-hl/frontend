@@ -126,7 +126,7 @@ Screens: [stockade login](screens/2026-11-07-stockade-390x844.png) (clean, 44px 
 
 | Host | Why | Source |
 |---|---|---|
-| `atto1.myargus.cc`, `mail.myargus.cc`, `ops.myargus.cc` | Cloudflare Access login (302 to `curly-haze-c4d7.cloudflareaccess.com`) | below |
+| `atto1.myargus.cc`, `mail.myargus.cc`, `ops.myargus.cc` | Cloudflare Access login (302 to `team.cloudflareaccess.com`) | below |
 | `reader`, `briefings`, `jobs` | no resolving host found (`reader.myargus.cc` fails to connect; `read.myargus.cc` serves Stockade's title) | below |
 | `quick-capture` (:3850), `scan-app` | tailnet only | below |
 | Authenticated screens of every app | login wall | the shell is shared, so source is representative |

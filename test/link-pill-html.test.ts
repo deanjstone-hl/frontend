@@ -93,7 +93,7 @@ describe("renderLinkPill", () => {
   })
 
   describe("Plain Link", () => {
-    it.each(["#section", "/docs/page", "mailto:a@example.com", "tel:+61400000000", "mention:robot/x"])(
+    it.each(["#section", "/docs/page", "mailto:a@example.com", "tel:+61212345678", "mention:robot/x"])(
       "renders %s as an ordinary anchor",
       (href) => {
         const html = renderLinkPill({ href, label: "text" })

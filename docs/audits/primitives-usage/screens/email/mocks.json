@@ -179,7 +179,7 @@
       },
       {
         "id": 1009, "mailbox_id": 2, "mailbox_address": "support@example.test", "mailbox_color": "#0d9488", "mailbox_agent_mode": "off",
-        "subject": "Delivery failed: ops@partner.example.test",
+        "subject": "Delivery failed: ops@example.com",
         "snippet": "Your message could not be delivered because the mailbox is full. The original message is attached for reference.",
         "status": "open", "is_read": 1, "message_count": 1, "pending_draft_count": 0, "draft_run_status": null, "draft_run_error": null,
         "latest_inbound_is_auto_submitted": 1, "last_message_direction": "inbound", "last_message_at": "2026-11-07T06:02:00Z",

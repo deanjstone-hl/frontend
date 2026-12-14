@@ -81,7 +81,7 @@ describe("classify", () => {
     "../notes.md",
     "relative.pdf",
     "mailto:someone@example.com",
-    "tel:+61400000000",
+    "tel:+61212345678",
     "https://",
     "http:// spaced.example.com/",
     "javascript:alert(1)",
