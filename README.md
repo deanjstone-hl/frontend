@@ -903,9 +903,14 @@ The script resolves the repo root from its own path, so `bash /path/to/frontend/
 checks this tree from any directory (another repo's pre-push gate calls it that way). The gate takes the host-wide heavy lock ([argus-config/1506](https://github.com/deanjstone/argus-config/issues/1506)): `scripts/check.sh` re-runs itself through `scripts/heavy-lock.sh`, so only one full check runs at a time on a host, whichever thread or CI job starts it, and it also waits while memory `some avg60` is 10 or more. A queued run prints `waiting for the host lock` and starts when the holder ends; it exits 75 without running once `HEAVY_LOCK_TIMEOUT` (3600 s) passes. `scripts/heavy-lock.sh` and `scripts/heavy-lock.lock` are vendored byte-for-byte from argus-config (its `scripts/sync-heavy-lock.sh` rewrites both; never edit them here), and `test/heavy-lock.test.ts` fails on a copy that no longer matches its lock.
 
 **Workflows are hardened** ([frontend#236](https://github.com/deanjstone-hl/frontend/issues/236)):
-- **Pinned actions.** Every third-party action is `owner/repo@<40-char commit SHA> # <version tag>`.
+- **Pinned actions.** Every third-party action is `owner/repo@<40-char commit SHA> # <version tag>`, except the
+  `scrub-scan.yml` caller, which follows `@main` in its host repo (`deanjstone-hl/skills`, see below).
   `.github/dependabot.yml` opens one weekly pull request that moves the SHAs and the tag comments together.
   To bump by hand, resolve the tag to its commit (`gh api repos/<owner>/<repo>/commits/<tag> --jq .sha`; dereference an annotated tag) and change every file that uses it.
+- **Scrub scan.** `.github/workflows/scrub-scan.yml` calls the reusable scan workflow hosted in the public
+  `deanjstone-hl/skills` repo (a public repo cannot call one stored in a private repo) on every pull request
+  and push to `main`, with only `contents: read`. Making `Scrub scan` a required check in branch protection
+  is a separate owner step once the workflow has landed ([frontend#283](https://github.com/deanjstone-hl/frontend/issues/283)).
 - **Least permissions.** Each workflow starts with `permissions: {}` and each job names what it needs: `contents: read`
   everywhere, except the `Release` job, which also writes `contents`, `issues` and `pull-requests` for semantic-release, and the drift canary, which writes `issues` to file a Repair brief.
   A checkout sets `persist-credentials: false`, since nothing here pushes with its token.

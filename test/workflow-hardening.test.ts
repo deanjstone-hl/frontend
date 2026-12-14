@@ -44,7 +44,14 @@ describe("every third-party action is pinned to a full commit SHA", () => {
   const files = [...workflows.map(({ file }) => `.github/workflows/${file}`), ...actionFiles]
 
   it("finds the workflows and the composite action it checks", () => {
-    expect(workflowFiles).toEqual(["design.yml", "drift-canary.yml", "readme-guard.yml", "release.yml", "test.yml"])
+    expect(workflowFiles).toEqual([
+      "design.yml",
+      "drift-canary.yml",
+      "readme-guard.yml",
+      "release.yml",
+      "scrub-scan.yml",
+      "test.yml",
+    ])
     expect(actionFiles).toEqual([".github/actions/host-pnpm/action.yml"])
   })
 
@@ -56,6 +63,10 @@ describe("every third-party action is pinned to a full commit SHA", () => {
         expect(ref, line).not.toBeNull()
         const [, target, rest] = ref as RegExpMatchArray
         if (target.startsWith("./")) continue
+        // frontend#283: the one reusable-workflow call follows @main in its host
+        // repo (deanjstone-hl/skills, skills#42); it is pinned by the dedicated
+        // scrub-scan describe below, never by a SHA here.
+        if (target === "deanjstone-hl/skills/.github/workflows/scrub-scan.yml@main") continue
         expect(target, line).toMatch(/^[\w.-]+\/[\w.-]+(\/[\w./-]+)?@[0-9a-f]{40}$/)
         expect(rest, line).toMatch(/^\s+# v\d+(\.\d+)*\s*$/)
       }
@@ -112,7 +123,10 @@ describe("checkout keeps no credentials: nothing here pushes with the checkout's
     it(`${file}: every actions/checkout sets persist-credentials: false`, () => {
       const lines = text.split("\n")
       const checkouts = lines.flatMap((line, index) => (/uses: actions\/checkout@/.test(line) ? [index] : []))
-      expect(checkouts.length).toBeGreaterThan(0)
+      // frontend#283: scrub-scan.yml is a caller only; the reusable workflow in
+      // skills does its own checkout with persist-credentials: false.
+      if (file === "scrub-scan.yml") expect(checkouts.length).toBe(0)
+      else expect(checkouts.length).toBeGreaterThan(0)
       for (const index of checkouts) {
         const step = []
         for (let next = index + 1; next < lines.length && !/^\s*- /.test(lines[next]); next += 1) step.push(lines[next])
@@ -158,6 +172,30 @@ describe("the push gate (test.yml) is hermetic", () => {
         expect(body, `${dir}/${file}`).not.toMatch(/https?:\/\/(?!127\.0\.0\.1|localhost|www\.w3\.org|x["'/])/)
       }
     }
+  })
+})
+
+describe("the scrub-scan caller (frontend#283)", () => {
+  const path = ".github/workflows/scrub-scan.yml"
+  const text = existsSync(join(root, path)) ? read(path) : ""
+  const code = codeLines(text).join("\n")
+
+  it("exists and calls the reusable workflow hosted in skills, never the private config path", () => {
+    expect(existsSync(join(root, path)), path).toBe(true)
+    expect(code).toMatch(/^ {4}uses: deanjstone-hl\/skills\/\.github\/workflows\/scrub-scan\.yml@main\s*$/m)
+    expect(code).not.toMatch(/deanjstone-hl\/config\//)
+    expect(code).not.toMatch(/scrub-body-scan/)
+  })
+
+  it("runs on pull_request and on push to main", () => {
+    expect(code).toMatch(/^on:\s*$/m)
+    expect(code).toMatch(/^\s+pull_request:\s*$/m)
+    expect(code).toMatch(/push:\s*\n\s+branches: \[main\]/)
+  })
+
+  it("grants only contents: read and passes no secret", () => {
+    expect(code).not.toMatch(/:\s*write\s*$/m)
+    expect(code).not.toMatch(/\bsecrets:/)
   })
 })
 

@@ -1,0 +1,25 @@
+name: Scrub scan
+
+# Calls the reusable scrub-scan workflow hosted in deanjstone-hl/skills
+# (skills#42, frontend#283): a public repo cannot call a reusable workflow
+# stored in a private one. This caller grants only contents: read; the
+# reusable workflow does its own checkout with persist-credentials: false.
+# Making this check required in branch protection is a separate owner step.
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions: {}
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  scrub-scan:
+    name: Scrub scan
+    permissions:
+      contents: read
+    uses: deanjstone-hl/skills/.github/workflows/scrub-scan.yml@main
