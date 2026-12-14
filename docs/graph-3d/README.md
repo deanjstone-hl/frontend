@@ -176,8 +176,12 @@ touches a hovered node.
   unseen so the first thing painted is the settled graph. The page then draws
   nothing until you interact. The preference is read live: flipping it while the
   graph is mounted rebuilds it in the quiet mode.
-- **Fallback.** Without WebGL the component renders a short message
-  (`role="status"`) and logs the cause; the rest of the page is unaffected.
+- **Fallback.** Before lazily importing `graph-3d-engine`, the component probes for
+  WebGL 2 via `webgl-support` (releasing the probe context immediately). When WebGL 2
+  is unavailable it skips loading three.js, logs with `console.warn`, and renders the
+  `role="status"` fallback (`data-state="error"`); if starting the renderer throws
+  anyway, it also logs with `console.warn` and shows the same fallback. The rest of the
+  page is unaffected.
 
 ## Why three.js and d3-force-3d, not 3d-force-graph
 

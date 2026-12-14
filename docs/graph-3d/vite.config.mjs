@@ -28,6 +28,7 @@ export default defineConfig({
       { find: "@/lib/utils", replacement: path.join(registry, "lib/utils.ts") },
       { find: "@/lib/graph-3d-core", replacement: path.join(registry, "lib/graph-3d-core.ts") },
       { find: "@/lib/graph-3d-engine", replacement: path.join(registry, "lib/graph-3d-engine.ts") },
+      { find: "@/lib/webgl-support", replacement: path.join(registry, "lib/webgl-support.ts") },
       { find: "@/components/ui", replacement: path.join(registry, "base-nova/ui") },
     ],
   },

@@ -54,14 +54,28 @@ function mockReducedMotion(reduce: boolean) {
   }
 }
 
+function mockWebGL(supported: boolean) {
+  const loseContext = vi.fn()
+  const context = {
+    getExtension: (name: string) => (name === "WEBGL_lose_context" ? { loseContext } : null),
+  }
+  vi.stubGlobal("WebGL2RenderingContext", function WebGL2RenderingContext() {})
+  vi.spyOn(HTMLCanvasElement.prototype, "getContext").mockImplementation((contextId: string) =>
+    supported && contextId === "webgl2" ? (context as never) : null,
+  )
+  return { loseContext }
+}
+
 const ready = () => waitFor(() => expect(engine.create).toHaveBeenCalled())
 const lastOptions = () => engine.create.mock.lastCall![0] as Record<string, any>
 
 beforeEach(() => {
   Object.values(engine).forEach((fn) => fn.mockClear())
+  mockWebGL(true)
 })
 afterEach(() => {
   cleanup()
+  vi.restoreAllMocks()
   vi.unstubAllGlobals()
 })
 
@@ -169,16 +183,50 @@ describe("Graph3D reduced motion", () => {
 })
 
 describe("Graph3D lifecycle", () => {
+  it("skips starting the engine, warns, and shows the fallback when WebGL is unavailable", async () => {
+    vi.restoreAllMocks()
+    mockReducedMotion(false)
+    mockWebGL(false)
+    const warn = vi.spyOn(console, "warn").mockImplementation(() => {})
+    const error = vi.spyOn(console, "error").mockImplementation(() => {})
+    render(<Graph3D nodes={nodes} links={links} />)
+    expect((await screen.findByRole("status")).textContent).toContain("3D view unavailable")
+    expect(screen.getByRole("img").getAttribute("data-state")).toBe("error")
+    await act(async () => {})
+    expect(engine.create).not.toHaveBeenCalled()
+    expect(warn).toHaveBeenCalledTimes(1)
+    expect(error).not.toHaveBeenCalled()
+  })
+
+  it("shows the fallback and warns without console.error when WebGL2RenderingContext is absent", async () => {
+    vi.restoreAllMocks()
+    vi.unstubAllGlobals()
+    vi.stubGlobal("WebGL2RenderingContext", undefined)
+    mockReducedMotion(false)
+    const warn = vi.spyOn(console, "warn").mockImplementation(() => {})
+    const error = vi.spyOn(console, "error").mockImplementation(() => {})
+    render(<Graph3D nodes={nodes} links={links} />)
+    expect((await screen.findByRole("status")).textContent).toContain("3D view unavailable")
+    expect(screen.getByRole("img").getAttribute("data-state")).toBe("error")
+    await act(async () => {})
+    expect(engine.create).not.toHaveBeenCalled()
+    expect(warn).toHaveBeenCalledTimes(1)
+    expect(error).not.toHaveBeenCalled()
+  })
+
   it("shows a fallback message when WebGL cannot start", async () => {
     mockReducedMotion(false)
-    const quiet = vi.spyOn(console, "error").mockImplementation(() => {})
+    const warn = vi.spyOn(console, "warn").mockImplementation(() => {})
+    const error = vi.spyOn(console, "error").mockImplementation(() => {})
+    const failure = new Error("no webgl")
     engine.create.mockImplementationOnce(() => {
-      throw new Error("no webgl")
+      throw failure
     })
     render(<Graph3D nodes={nodes} links={links} />)
     expect((await screen.findByRole("status")).textContent).toContain("3D view unavailable")
     expect(screen.getByRole("img").getAttribute("data-state")).toBe("error")
-    quiet.mockRestore()
+    expect(warn).toHaveBeenCalledWith("graph-3d: could not start the WebGL renderer", failure)
+    expect(error).not.toHaveBeenCalled()
   })
 
   it("disposes the engine on unmount", async () => {

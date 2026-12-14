@@ -403,6 +403,7 @@ registry/
   lib/link-pill-*.ts, .css  LinkPill core, HTML shell and styles
   lib/highlighter.tsx       Shiki loader behind use-highlighted-code
   lib/graph-3d-*.ts         graph-3d prop mapping and three.js engine (lazy-loaded)
+  lib/webgl-support.ts      WebGL 2 capability probe (pulled by graph-3d before lazy-loading three.js)
   lib/filter-core.ts, url-state.ts  filter model and one-search-param URL state (filter-builder)
   lib/relative-time.ts      formatRelativeTime ("5m ago", "in 2h") and the useNow clock-tick hook
   lib/list-group-core.ts    grouping and display-settings model (grouped-list)
