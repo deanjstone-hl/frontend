@@ -1,10 +1,10 @@
 {
   "name": "link-pill-snapshot",
   "generator": {
-    "hash": "f15e2ea4325a48808f1aafa2476517af95acf1f5479be8a699fb8fd705d48b0e",
+    "hash": "7496279826b84bac038f095f583ac20110d53605e80fe3160388bb5ba1a410c2",
     "files": {
       "scripts/stamp/update-snapshots.mjs": "3dd4c5c4309ce982efe3bfa81652d39b1a29a210e9cc467cff68143e758cfbd8",
-      "test/link-pill-html.test.ts": "ebfa250d2b8200304ac7b996d441c6b8691e04a8622a58438dbd38bad57b4008"
+      "test/link-pill-html.test.ts": "b313167a81617a4e6916035f2ec81a962d652e15219a681d333324272e446250"
     }
   },
   "input": {
