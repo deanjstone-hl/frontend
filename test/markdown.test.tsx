@@ -28,26 +28,26 @@ describe("Markdown: GitHub-flavoured Markdown", () => {
   })
 
   it("draws strikethrough, a task list with disabled checkboxes, and a bare URL as a link", () => {
-    const { container } = render(<Markdown>{"~~gone~~\n\n- [x] done\n- [ ] todo\n\nsee https://example.dev/a now"}</Markdown>)
+    const { container } = render(<Markdown>{"~~gone~~\n\n- [x] done\n- [ ] todo\n\nsee https://example.com/a now"}</Markdown>)
     expect(container.querySelector("del")?.textContent).toBe("gone")
     const boxes = container.querySelectorAll('input[type="checkbox"]')
     expect(boxes).toHaveLength(2)
     expect([...boxes].every((box) => (box as HTMLInputElement).disabled)).toBe(true)
     expect((boxes[0] as HTMLInputElement).checked).toBe(true)
-    expect(screen.getByRole("link", { name: "https://example.dev/a" }).getAttribute("href")).toBe("https://example.dev/a")
+    expect(screen.getByRole("link", { name: "https://example.com/a" }).getAttribute("href")).toBe("https://example.com/a")
   })
 
   it("draws a footnote, nested lists, a blockquote, a rule, a reference link and an image", () => {
     const { container } = render(
       <Markdown>
-        {"a[^1]\n\n[^1]: the note\n\n- a\n  - b\n\n> quoted\n\n---\n\n[ref][r] and ![alt](https://example.dev/a.png)\n\n[r]: https://example.dev/r"}
+        {"a[^1]\n\n[^1]: the note\n\n- a\n  - b\n\n> quoted\n\n---\n\n[ref][r] and ![alt](https://example.com/a.png)\n\n[r]: https://example.com/r"}
       </Markdown>,
     )
     expect(container.querySelector("section[data-footnotes]")).not.toBeNull()
     expect(container.querySelector("ul ul")).not.toBeNull()
     expect(container.querySelector("blockquote")?.textContent).toContain("quoted")
     expect(container.querySelector("hr")).not.toBeNull()
-    expect(screen.getByRole("link", { name: "ref" }).getAttribute("href")).toBe("https://example.dev/r")
+    expect(screen.getByRole("link", { name: "ref" }).getAttribute("href")).toBe("https://example.com/r")
     expect(container.querySelector("img")?.getAttribute("alt")).toBe("alt")
   })
 
@@ -112,19 +112,19 @@ describe("Markdown: render, then sanitise", () => {
 
   it("keeps http, https, mailto, relative and in-page links", () => {
     const { container } = render(
-      <Markdown>{"[a](https://example.dev) [b](http://example.dev) [c](mailto:me@example.dev) [d](/docs/x) [e](#top)"}</Markdown>,
+      <Markdown>{"[a](https://example.com) [b](http://example.com) [c](mailto:me@example.com) [d](/docs/x) [e](#top)"}</Markdown>,
     )
     expect([...container.querySelectorAll("a")].map((link) => link.getAttribute("href"))).toEqual([
-      "https://example.dev",
-      "http://example.dev",
-      "mailto:me@example.dev",
+      "https://example.com",
+      "http://example.com",
+      "mailto:me@example.com",
       "/docs/x",
       "#top",
     ])
   })
 
   it("opens an absolute link in a new tab with noopener, and leaves a relative or in-page one in the tab", () => {
-    render(<Markdown>{"[abs](https://example.dev) [rel](/docs/x) [top](#top)"}</Markdown>)
+    render(<Markdown>{"[abs](https://example.com) [rel](/docs/x) [top](#top)"}</Markdown>)
     const abs = screen.getByRole("link", { name: "abs" })
     expect(abs.getAttribute("target")).toBe("_blank")
     expect(abs.getAttribute("rel")).toBe("noreferrer noopener")
@@ -133,7 +133,7 @@ describe("Markdown: render, then sanitise", () => {
   })
 
   it("loads an image lazily and keeps it inside its box", () => {
-    const { container } = render(<Markdown>{"![alt](https://example.dev/a.png)"}</Markdown>)
+    const { container } = render(<Markdown>{"![alt](https://example.com/a.png)"}</Markdown>)
     const image = container.querySelector("img")
     expect(image?.getAttribute("loading")).toBe("lazy")
     expect(image?.className).toContain("max-w-full")
@@ -147,9 +147,9 @@ describe("Markdown: the link hook", () => {
       seen.push({ href, text: String(children), props: Object.keys(rest) })
       return <a href={href}>{children}</a>
     }
-    render(<Markdown link={Probe}>{"[one](https://example.dev/1) and [two](/two)"}</Markdown>)
+    render(<Markdown link={Probe}>{"[one](https://example.com/1) and [two](/two)"}</Markdown>)
     expect(seen.map(({ href, text }) => [href, text])).toEqual([
-      ["https://example.dev/1", "one"],
+      ["https://example.com/1", "one"],
       ["/two", "two"],
     ])
     expect(seen.every(({ props }) => !props.includes("node"))).toBe(true)
@@ -157,7 +157,7 @@ describe("Markdown: the link hook", () => {
 
   it("lets LinkPill be the link: a mention becomes a pill and a plain URL becomes a URL pill", () => {
     const { container } = render(
-      <Markdown link={LinkPill}>{"[Tex](mention:agent/tex) and [docs](https://example.dev/docs)"}</Markdown>,
+      <Markdown link={LinkPill}>{"[Tex](mention:agent/tex) and [docs](https://example.com/docs)"}</Markdown>,
     )
     const pills = container.querySelectorAll("a.link-pill")
     expect(pills).toHaveLength(2)
@@ -227,12 +227,12 @@ describe("Markdown: a reply that is still streaming", () => {
   it("turns the half-written link into the real link once the URL closes", () => {
     const { container, rerender } = render(<Markdown streaming>{"See [the docs](https://exa"}</Markdown>)
     expect(container.querySelector("a")).toBeNull()
-    rerender(<Markdown streaming>{"See [the docs](https://example.dev/docs)"}</Markdown>)
-    expect(screen.getByRole("link", { name: "the docs" }).getAttribute("href")).toBe("https://example.dev/docs")
+    rerender(<Markdown streaming>{"See [the docs](https://example.com/docs)"}</Markdown>)
+    expect(screen.getByRole("link", { name: "the docs" }).getAttribute("href")).toBe("https://example.com/docs")
   })
 
   it("draws no image for a half-written image, and no empty src", () => {
-    const { container } = render(<Markdown streaming>{"Look: ![a chart](https://example.dev/ch"}</Markdown>)
+    const { container } = render(<Markdown streaming>{"Look: ![a chart](https://example.com/ch"}</Markdown>)
     expect(container.querySelector("img")).toBeNull()
     expect(container.querySelector("[src='']")).toBeNull()
   })
@@ -274,7 +274,7 @@ describe("Markdown: a reply that is still streaming", () => {
     const finished = [
       "# Title",
       "",
-      "Some **bold** text with a [link](https://example.dev) and `code`.",
+      "Some **bold** text with a [link](https://example.com) and `code`.",
       "",
       "- one",
       "- two",
@@ -328,14 +328,14 @@ describe("Markdown: the hooks a consumer keeps", () => {
     const calls: string[] = []
     const urlTransform = (url: string) => {
       calls.push(url)
-      return url.replace("github.com", "hub.example.dev")
+      return url.replace("github.com", "hub.example.com")
     }
     const { container } = render(
       <Markdown streaming urlTransform={urlTransform}>
         {"[a](https://github.com/o/r/issues/1) [b](javascript:alert(1)) and [c](https://exa"}
       </Markdown>,
     )
-    expect(container.querySelector("a")?.getAttribute("href")).toBe("https://hub.example.dev/o/r/issues/1")
+    expect(container.querySelector("a")?.getAttribute("href")).toBe("https://hub.example.com/o/r/issues/1")
     expect(calls).toEqual(["https://github.com/o/r/issues/1"])
     expect(container.querySelectorAll("a")).toHaveLength(1)
   })
@@ -374,7 +374,7 @@ describe("splitMarkdownBlocks", () => {
   })
 
   it("gives up (null) when blocks can depend on each other: a definition, a footnote, raw HTML", () => {
-    expect(splitMarkdownBlocks("[a][r]\n\n[r]: https://example.dev")).toBeNull()
+    expect(splitMarkdownBlocks("[a][r]\n\n[r]: https://example.com")).toBeNull()
     expect(splitMarkdownBlocks("a[^1]\n\nb\n\n[^1]: note")).toBeNull()
     expect(splitMarkdownBlocks("a\n\n<div>\n\nb\n\n</div>")).toBeNull()
   })

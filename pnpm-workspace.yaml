@@ -3,5 +3,6 @@ minimumReleaseAgeExclude:
   - '@ui-sdk/react@0.1.0-beta.17'
 
 overrides:
+  handlebars: '>=4.7.10'
   js-yaml: 4.3.2
   undici: 8.12.2
