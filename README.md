@@ -1188,6 +1188,24 @@ own title visually, so a screen can say nothing about which view it is
   usage audit renders it before and after in
   `docs/audits/primitives-usage/screens/layout-demo/`.
 
+## AppShell: header and tab settings
+
+Each setting below is off unless a consumer turns it on. A consumer that re-pulls
+without them gets today's header, switcher and tab bar.
+
+| Prop | Default | What it does |
+| --- | --- | --- |
+| `switchAppMenu="without-tab-bar"` | `"always"` | Hides the app switcher on a page that has the bottom tab bar. It stays on sub pages (a page with `back`) and in apps with no tab bar. |
+| `switchAppNamesOnly` | `false` | The switcher lists app names only: no icon, no description. |
+| `colourModeInMore` | `false` | With a tab bar, Light / Dark / System sits in the More sheet, not the switcher. It always goes to More when `switchAppMenu` hides the switcher, so it stays reachable. Without a tab bar it stays in the switcher. |
+| `profile={{ label, href, image?, initials? }}` | none | A 44px avatar at the end of the top bar: the picture, or the initials on a muted disc. `label` is the link's accessible name. |
+| `titleMenu` | `false` | On a phone, the page title (`pageTitle`) opens the switcher, shown as the title with a chevron. It does nothing where the switcher is hidden. |
+| `hideTabPageHeadings` | `false` | On a page named in the tab bar, the phone header shows the tab's label, and the page's own large heading is hidden. The `h1` stays for screen readers. |
+| `primaryActionRound` + `primaryActionLabel` | `false` | `primaryAction` floats as a round control at the bottom right, clear of the tab bar and the safe area. `primaryActionLabel` is required with it and becomes the control's accessible name, unless the node has its own `aria-label`. |
+
+The tests are in `test/app-shell-settings.test.tsx`. A 390px and 1280px story,
+light and dark, is not yet in the demo harness.
+
 ## Safe areas (iPhone)
 
 The theme carries the safe-area foundation, so an app never hand-rolls an inset
