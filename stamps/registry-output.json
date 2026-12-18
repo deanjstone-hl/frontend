@@ -7,7 +7,7 @@
     }
   },
   "input": {
-    "hash": "1606f8fd5f002ac639fa02fce749bcbf8549d59f7fbf45804463f90d0906a160",
+    "hash": "9635fa1d3dd65a7c3a8029606adb115711c72699645d6d99c69bae2715d90966",
     "files": {
       "registry.json": "ab99c412c44f4fca88e9041598abb8a509f3b1353cd8b999db6cc00ee078875f",
       "registry/app-html-head/app-html-head.html": "d0a957059db004b4926d8aea3d7cfa4ff71912d6af71da2132971b449b6d8fa6",
@@ -118,7 +118,7 @@
       "registry/lib/graph-3d-core.ts": "a2cb3183fb04eeb981deda83617bf92993bbca8847198346746e329eaf899a82",
       "registry/lib/graph-3d-engine.ts": "d3762f095922a255b3b8a926b694cb95e4510911e4a8c30064427dca20291800",
       "registry/lib/highlighter.tsx": "ab3cfd4e09735bf90735e851dfe5bc4f17151f3f36b9d4d55e9cd809b1aa2b9c",
-      "registry/lib/link-pill-core.ts": "624b52fe81b2348a57313e88a94645c188f3a2a7df4d801ec229fe4acd127e9e",
+      "registry/lib/link-pill-core.ts": "fbbd5a6ec70967dde888f5b91c4262c495c07af6f593e3380b6ea9a4af4c9c86",
       "registry/lib/link-pill-html.ts": "993bc9545b18bb01a42c79174a8b6b2a642fa1a0608c739d0bc976ce4aca0fc9",
       "registry/lib/link-pill.css": "71c6f0022fb35505bb7b7818f58102f406b42698fb10d12d3b3f9d2abf75dbe7",
       "registry/lib/links-core.ts": "780d4a6ca9a001aa200a2b38abb51eaf74aa7a1d6605adce86d2b8c016b301c9",
@@ -138,7 +138,7 @@
     }
   },
   "output": {
-    "hash": "9401d63ded6f2ab6270509888a43f3efb1c34e3c668d9fad5dcaed5ea067fa51",
+    "hash": "1a8f6238d6f04bff14e5936dccaf9d13d8af1d1629beb7867f4b9a18b9e8d49e",
     "files": {
       "r/accordion.json": "520dc8d11031fbc0f6064a4d40f51f0c4989c5a27cb7b62c3d02b923f9fae897",
       "r/alert-dialog.json": "19842157d20aecc58b2af6df11ab993c78f1c0c04ef5bba82bca00ceac0d5069",
@@ -195,7 +195,7 @@
       "r/kbd.json": "b9da86917904188ccdbf295720558021e528059a7c233b483a3c4f523c43f231",
       "r/label.json": "92ac7f68b2446fd383d73d6992d5f06e34f524ca68caf919363ee4e441da7ee7",
       "r/link-check.json": "5605b83ad5529716cceff7bad3841567810eb0f36a92f5d50f62cd7b145fc06d",
-      "r/link-pill-core.json": "d1ff40e463897caf3b333416bbe7ea42bf0e88be2365238c1ede2e95be738945",
+      "r/link-pill-core.json": "0693cdb4868c8fbd95c7b457a1d5dba51f49e7c07e63553ee96d4d2f2c180bc6",
       "r/link-pill-css.json": "12dcac9cdfb6dc392ba23768a5cd16e033b3d3e99ba61f5ec75d8216f946765f",
       "r/link-pill-html.json": "f60e261bb34e158ad2972068272c943f0c356a080f8234c30b615a062db2508e",
       "r/link-pill.json": "e7bc92b11b74cd397bcf71a0928f789a1eac2349ba616ec8b41bd3499f91b62c",

@@ -58,13 +58,17 @@ const FILE_EXTENSIONS = (
   "txt json xml epub png jpg jpeg gif webp svg avif mp3 wav mp4 mov webm"
 ).split(" ")
 
-const SCRIPT_SCHEME_PATTERN = /^\s*(?:javascript|data|vbscript):/i
+const SCRIPT_SCHEME_PATTERN = /^(?:javascript|data|vbscript):/i
+// C0 controls, space and DEL. A browser's URL parser drops these at the ends
+// of an href and drops tab and newline anywhere, so they are removed before
+// the scheme is read.
+const URL_IGNORED_CHARACTERS_PATTERN = /[\x00-\x20\x7f]/g
 const AVATAR_URL_PATTERN = /^(?:https?:\/\/|\/)/i
 const MENTION_PATTERN = /^mention:([a-z]+)\/(.+)$/i
 const GEO_PATTERN =
   /^geo:(-?\d+(?:\.\d+)?),(-?\d+(?:\.\d+)?)(?:,-?\d+(?:\.\d+)?)?(?:;[^\s]*)?$/i
 const WEB_PATTERN = /^https?:\/\/([^\s\/?#]+)([^?#\s]*)(?:[?#]\S*)?$/i
-const WHITESPACE_PATTERN = /\s/
+const WHITESPACE_PATTERN = /[\s\x00-\x1f\x7f]/
 
 function indexOfValue(values: string[], value: string) {
   for (let index = 0; index < values.length; index += 1) {
@@ -123,7 +127,7 @@ export function classify(href: string | null | undefined): Classification {
 
 // A href that can run script when followed. Shells render its label as text.
 export function isScriptHref(href: string) {
-  return SCRIPT_SCHEME_PATTERN.test(href)
+  return SCRIPT_SCHEME_PATTERN.test(href.replace(URL_IGNORED_CHARACTERS_PATTERN, ""))
 }
 
 // An avatar must come from the app's own proxy: an http(s) or root-relative
