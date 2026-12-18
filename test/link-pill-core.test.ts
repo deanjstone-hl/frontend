@@ -97,6 +97,13 @@ describe("classify", () => {
     expect(classify(PENDING_HREF)).toEqual({ kind: "none", pending: true })
   })
 
+  it.each(["\u0001javascript:x()", "\u0000data:text/html,x", "java\tscript:x()", "vb\u001fscript:x()"])(
+    "classifies a control-character or inner-whitespace script href as None (%j)",
+    (href) => {
+      expect(classify(href)).toEqual({ kind: "none" })
+    },
+  )
+
   it("treats undefined and non-string hrefs as None", () => {
     expect(classify(undefined)).toEqual({ kind: "none" })
   })

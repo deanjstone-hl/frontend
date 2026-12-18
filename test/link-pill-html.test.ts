@@ -105,6 +105,13 @@ describe("renderLinkPill", () => {
     it("renders a script-scheme href as plain text, not a link", () => {
       expect(renderLinkPill({ href: "javascript:alert(1)", label: "click" })).toBe("click")
     })
+
+    it.each(["\u0001javascript:x()", "\u0000javascript:x()", "java\tscript:x()", "java\nscript:x()"])(
+      "renders control-character and inner-whitespace script forms as plain text (%j)",
+      (href) => {
+        expect(renderLinkPill({ href, label: "click" })).toBe("click")
+      },
+    )
   })
 
   describe("streaming placeholder", () => {

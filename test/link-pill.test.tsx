@@ -94,6 +94,15 @@ describe("LinkPill", () => {
     expect(screen.queryByRole("link")).toBeNull()
   })
 
+  it.each(["\u0001javascript:x()", "\u0000javascript:x()", "java\tscript:x()", "java\nscript:x()"])(
+    "renders no anchor for a control-character or inner-whitespace script href (%j)",
+    (href) => {
+      render(<LinkPill href={href}>click</LinkPill>)
+      expect(screen.queryByRole("link")).toBeNull()
+      cleanup()
+    },
+  )
+
   describe("Enrichment", () => {
     it("upgrades the pill when the Enricher resolves", async () => {
       const enrich: Enricher = vi.fn(async () => ({
