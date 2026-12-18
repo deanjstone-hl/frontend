@@ -4,7 +4,7 @@ import * as React from "react"
 import { ChevronLeftIcon, EllipsisIcon } from "lucide-react"
 import { cn } from "cn"
 
-import { AppSwitcher, type AppSwitcherProps } from "@/components/app-switcher"
+import { AppSwitcher, ColourModeToggle, type AppSwitcherProps } from "@/components/app-switcher"
 import { buttonVariants } from "@/components/ui/button"
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet"
 import { renderAnchor, type RenderLink } from "@/lib/nav-link"
@@ -17,7 +17,23 @@ type ShellSection = {
   icon: React.ReactNode
 }
 
-type AppShellProps = Pick<AppSwitcherProps, "mode" | "onModeChange" | "currentAppId"> & {
+/** The avatar at the end of the top bar. Shows the picture, or the initials when there is none. */
+type ShellProfile = {
+  /** The link's accessible name, e.g. "Account: Dean". */
+  label: string
+  href: string
+  /** An image address. */
+  image?: string
+  /** One or two letters, shown when there is no image. */
+  initials?: string
+}
+
+// The round action needs a name a screen reader can say; the bar action keeps its own.
+type PrimaryActionShape =
+  | { primaryActionRound: true; primaryActionLabel: string }
+  | { primaryActionRound?: false; primaryActionLabel?: string }
+
+type AppShellProps = Pick<AppSwitcherProps, "mode" | "onModeChange" | "currentAppId"> & PrimaryActionShape & {
   appName: string
   /** The app's top-level sections, in order. The first four become tabs; any more go under More. */
   sections: ShellSection[]
@@ -67,6 +83,36 @@ type AppShellProps = Pick<AppSwitcherProps, "mode" | "onModeChange" | "currentAp
    */
   primaryAction?: React.ReactNode
   renderLink?: RenderLink
+  /**
+   * When the app switcher opens. "always" (default) keeps it on every page. "without-tab-bar" hides it on a
+   * page that has the bottom tab bar, so it stays on sub pages (a page with `back`) and in apps without one.
+   * The colour mode then moves to the More sheet, the only place on a tab page where it stays reachable.
+   */
+  switchAppMenu?: "always" | "without-tab-bar"
+  /** The switcher lists app names only: no icon, no description. Off by default. */
+  switchAppNamesOnly?: boolean
+  /**
+   * With a tab bar, put the Light / Dark / System switch in the More sheet instead of the switcher. Off by
+   * default. It always goes to the More sheet when `switchAppMenu` hides the switcher on a tab page.
+   */
+  colourModeInMore?: boolean
+  /** A small avatar at the end of the top bar. Off by default. */
+  profile?: ShellProfile
+  /**
+   * The page title in the top left (on a phone) opens the app switcher, shown as the title with a chevron.
+   * Needs `pageTitle`, and does nothing where the switcher is hidden. Off by default.
+   */
+  titleMenu?: boolean
+  /**
+   * On a page named in the tab bar, the top-left title shows the tab's label on a phone, and the page's own
+   * large heading is hidden there. The `h1` stays for screen readers. Off by default.
+   */
+  hideTabPageHeadings?: boolean
+  /**
+   * A floating round primary action at the bottom right, clear of the tab bar and the safe area, in place of
+   * the header or bar slot. Needs `primaryActionLabel`, which names the button. Off by default.
+   */
+  primaryActionRound?: boolean
   className?: string
   children: React.ReactNode
 }
@@ -286,6 +332,28 @@ const sidebarLinkClass = (active: boolean) =>
       : "text-sidebar-foreground/80 hover:bg-sidebar-accent/60 hover:text-sidebar-accent-foreground"
   )
 
+// The top bar's avatar: a 44px touch target around a picture, or the initials on a muted disc.
+const ProfileLink = ({ profile, renderLink }: { profile: ShellProfile; renderLink: RenderLink }) =>
+  renderLink({
+    href: profile.href,
+    "aria-label": profile.label,
+    className:
+      "flex min-h-11 min-w-11 shrink-0 items-center justify-center rounded-full outline-none focus-visible:ring-3 focus-visible:ring-ring",
+    children: profile.image ? (
+      <img src={profile.image} alt="" aria-hidden="true" className="size-8 rounded-full object-cover" />
+    ) : (
+      <span aria-hidden="true" className="flex size-8 items-center justify-center rounded-full bg-muted text-xs font-semibold text-foreground">
+        {profile.initials}
+      </span>
+    ),
+  })
+
+// Gives a round action the accessible name its consumer asked for, unless the node already has one.
+const withAccessibleName = (node: React.ReactNode, label: string | undefined) => {
+  if (!label || !React.isValidElement<{ "aria-label"?: string }>(node)) return node
+  return React.cloneElement(node, { "aria-label": node.props["aria-label"] ?? label })
+}
+
 // The frame every app shares: a floating glass header (the app name opens the app
 // switcher; a drill-down page adds a back button), a floating glass tab bar on a
 // phone, and from 1024px the same sections as a left sidebar. See DESIGN.md § Layout blocks.
@@ -304,6 +372,14 @@ function AppShell({
   headerActions,
   banner,
   primaryAction,
+  primaryActionRound = false,
+  primaryActionLabel,
+  switchAppMenu = "always",
+  switchAppNamesOnly = false,
+  colourModeInMore = false,
+  profile,
+  titleMenu = false,
+  hideTabPageHeadings = false,
   renderLink = renderAnchor,
   className,
   children,
@@ -312,19 +388,31 @@ function AppShell({
   const overflow = sections.slice(tabs.length)
   // One section has nothing to switch to, so the bar would cost its height for a single tab.
   const showTabBar = sections.length >= 2
+  const activeTab = tabs.find((entry) => entry.id === activeSectionId)
+  const focus = chrome === "none"
+  // The bar is drawn on every page that has one, focus mode aside: the switcher's rule keys on that, not on which tab is open.
+  const barShown = showTabBar && !focus
+  // A page named in the tab bar: its label can stand in for the large heading on a phone.
+  const tabPage = barShown && Boolean(activeTab)
+  // The switcher is hidden on a tab page when asked: a page with the bar that is not a sub page (`back`). With no apps there is nothing to open.
+  const switcherAvailable = apps.length > 0 && (switchAppMenu === "always" || !barShown || Boolean(back))
+  // With the bar, the colour mode sits in the More sheet when asked, and always when the switcher is hidden so it stays reachable.
+  const colourModeInSheet = Boolean(onModeChange) && barShown && (colourModeInMore || !switcherAvailable)
+  const headingText = pageTitle ?? (hideTabPageHeadings && tabPage ? activeTab?.label : undefined)
+  const titleIsMenu = titleMenu && Boolean(pageTitle) && switcherAvailable && !focus
   const rootRef = React.useRef<HTMLDivElement>(null)
   const topRef = React.useRef<HTMLDivElement>(null)
   const barRef = React.useRef<HTMLElement>(null)
   const backRef = React.useRef<HTMLDivElement>(null)
   const bannerRef = React.useRef<HTMLDivElement>(null)
   const actionRef = React.useRef<HTMLDivElement>(null)
-  const focus = chrome === "none"
-  const phoneTitle = !focus && Boolean(pageTitle)
+  const phoneTitle = !focus && Boolean(headingText)
   const rail = useMediaQuery(RAIL_QUERY)
   const coarsePointer = useMediaQuery("(pointer: coarse)")
-  // The action docks under a coarse pointer, and in focus mode, which has no header to hold it.
-  const dockedAction = Boolean(primaryAction) && (coarsePointer || focus)
-  const headerAction = Boolean(primaryAction) && !dockedAction
+  // A round action floats on its own; otherwise it docks under a coarse pointer, and in focus mode, which has no header to hold it.
+  const roundAction = Boolean(primaryAction) && primaryActionRound
+  const dockedAction = Boolean(primaryAction) && !roundAction && (coarsePointer || focus)
+  const headerAction = Boolean(primaryAction) && !roundAction && !dockedAction
   useShellMetrics(rootRef, topRef, barRef, backRef, bannerRef, actionRef, showTabBar, focus, rail, Boolean(banner), dockedAction)
   usePointerModality(rootRef)
   // In the rail the header is not sticky: it scrolls away by itself.
@@ -351,7 +439,13 @@ function AppShell({
       ref={rootRef}
       data-slot="app-shell"
       data-phone-title={phoneTitle ? "" : undefined}
-      className={cn("group/shell min-h-dvh bg-background text-foreground", workspaceFallback(showTabBar, focus), className)}
+      data-tab-page={hideTabPageHeadings && tabPage ? "" : undefined}
+      className={cn(
+        "group/shell min-h-dvh bg-background text-foreground",
+        workspaceFallback(showTabBar, focus),
+        hideTabPageHeadings && tabPage && "max-sm:[&_[data-slot=page-header-title]]:hidden",
+        className
+      )}
     >
       {focus ? null : (
         <aside
@@ -415,27 +509,46 @@ function AppShell({
                     children: <ChevronLeftIcon aria-hidden="true" />,
                   })
                 : null}
-              {phoneTitle ? (
+              {phoneTitle && titleIsMenu ? (
+                <h1
+                  data-slot="app-shell-title"
+                  className="min-w-0 flex-1 ps-[min(0.5rem,8px)] sm:hidden"
+                >
+                  <AppSwitcher
+                    appName={pageTitle ?? ""}
+                    apps={apps}
+                    currentAppId={currentAppId}
+                    mode={colourModeInSheet ? undefined : mode}
+                    onModeChange={colourModeInSheet ? undefined : onModeChange}
+                    namesOnly={switchAppNamesOnly}
+                    renderLink={renderLink}
+                    className="max-w-full font-heading text-[min(1.25rem,30px)] leading-tight font-semibold"
+                  />
+                </h1>
+              ) : phoneTitle ? (
                 <h1
                   data-slot="app-shell-title"
                   className="min-w-0 flex-1 truncate ps-[min(0.5rem,8px)] font-heading text-[min(1.25rem,30px)] leading-tight font-semibold sm:hidden"
                 >
-                  {pageTitle}
+                  {headingText}
                 </h1>
               ) : null}
               <AppSwitcher
                 appName={appName}
-                compactOnPhone={phoneTitle}
-                apps={apps}
+                compactOnPhone={phoneTitle && !titleIsMenu}
+                apps={switcherAvailable ? apps : []}
                 currentAppId={currentAppId}
-                mode={mode}
-                onModeChange={onModeChange}
+                mode={colourModeInSheet ? undefined : mode}
+                onModeChange={colourModeInSheet ? undefined : onModeChange}
+                namesOnly={switchAppNamesOnly}
                 renderLink={renderLink}
+                className={titleIsMenu ? "max-sm:hidden" : undefined}
               />
-              {headerActions || headerAction ? (
+              {headerActions || headerAction || profile ? (
                 <div className="ml-auto flex shrink-0 items-center gap-1 [&_.size-8]:max-h-[66px] [&_.size-8]:max-w-[66px] [&_.size-9]:max-h-[66px] [&_.size-9]:max-w-[66px]">
                   {headerActions}
                   {headerAction ? primaryAction : null}
+                  {profile ? <ProfileLink profile={profile} renderLink={renderLink} /> : null}
                 </div>
               ) : null}
             </header>
@@ -475,6 +588,14 @@ function AppShell({
           {primaryAction}
         </div>
       ) : null}
+      {roundAction ? (
+        <div
+          data-slot="app-shell-round-action"
+          className="fixed right-[max(1.3rem,env(safe-area-inset-right))] bottom-[calc(var(--shell-bar)+max(1rem,env(safe-area-inset-bottom)))] z-30 [&>*]:min-h-14 [&>*]:min-w-14 [&>*]:rounded-full [&>*]:shadow-lg lg:right-6"
+        >
+          {withAccessibleName(primaryAction, primaryActionLabel)}
+        </div>
+      ) : null}
       {banner ? (
         <div
           ref={bannerRef}
@@ -501,7 +622,7 @@ function AppShell({
           {tabs.map((entry) => (
             <React.Fragment key={entry.id}>{link(entry, tabClass)}</React.Fragment>
           ))}
-          {overflow.length > 0 ? (
+          {overflow.length > 0 || colourModeInSheet ? (
             <Sheet>
               <SheetTrigger
                 render={<button data-slot="app-shell-more" />}
@@ -528,6 +649,7 @@ function AppShell({
                     </li>
                   ))}
                 </ul>
+                {colourModeInSheet && onModeChange ? <ColourModeToggle mode={mode} onModeChange={onModeChange} /> : null}
               </SheetContent>
             </Sheet>
           ) : null}

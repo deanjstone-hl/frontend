@@ -7,12 +7,12 @@
     }
   },
   "input": {
-    "hash": "9635fa1d3dd65a7c3a8029606adb115711c72699645d6d99c69bae2715d90966",
+    "hash": "a08df71e118de8cc84743809e2ef1ce521d10f337e4f36e7da232119784932cb",
     "files": {
       "registry.json": "ab99c412c44f4fca88e9041598abb8a509f3b1353cd8b999db6cc00ee078875f",
       "registry/app-html-head/app-html-head.html": "d0a957059db004b4926d8aea3d7cfa4ff71912d6af71da2132971b449b6d8fa6",
-      "registry/base-nova/blocks/app-shell.tsx": "c7d666bc38f225ee389ee2d359c634201d52fd0da9187ccd3d1495e815c2d658",
-      "registry/base-nova/blocks/app-switcher.tsx": "4c580598f5b56f873dfae1dd418fdaf077c873f0ad7b69fa0d77a1180ffe20d6",
+      "registry/base-nova/blocks/app-shell.tsx": "56bf74185ea5c8e1fd67bb60b05ab8241c83a3cc35dfee978fe770123ecd3a8d",
+      "registry/base-nova/blocks/app-switcher.tsx": "4305c59d7b8e50b3a3c19d45b4f49c02b1b7a55998f22905e131d5de3dfe68a6",
       "registry/base-nova/blocks/card-list.tsx": "21c71b856b6cfca46fdbb29539cc166a729da7795d2cf616b6171bd1b9d38f3c",
       "registry/base-nova/blocks/empty-page.tsx": "1d2c6c4d76e83b9109ee49b1dca7cb2ffc5b3a1049cbfc5a5441380378676969",
       "registry/base-nova/blocks/file-diff.tsx": "a0162d89f0115d4aa84e55bee75f5c705a435c30d532b9196c293b07af1a01e5",
@@ -138,14 +138,14 @@
     }
   },
   "output": {
-    "hash": "1a8f6238d6f04bff14e5936dccaf9d13d8af1d1629beb7867f4b9a18b9e8d49e",
+    "hash": "6d56e992e16ed4932f551b44e7addd0e4cf637af847d9ee64a880e09943ffed3",
     "files": {
       "r/accordion.json": "520dc8d11031fbc0f6064a4d40f51f0c4989c5a27cb7b62c3d02b923f9fae897",
       "r/alert-dialog.json": "19842157d20aecc58b2af6df11ab993c78f1c0c04ef5bba82bca00ceac0d5069",
       "r/alert.json": "fd525b54c27e3ee9207c323d8375f6c18f599a870fe7f58f92243f0e9fc198d8",
       "r/app-html-head.json": "c47e72f9b9abbfa3bce4e893ebdd038e09e28e29a044cd84dcbbcf89ca1f665f",
-      "r/app-shell.json": "5e362349926eae4251aa8f5d195e441c5e6de0dcd0aca4e596ff980001d4f0d5",
-      "r/app-switcher.json": "6d177ca4ae8efd267c182300f6ed83fb925fcfb256dbba3d74612dc157cef2cf",
+      "r/app-shell.json": "fd16af8644b95a212d986d16438ee30664a88a44e1df7052006bf87eaab21273",
+      "r/app-switcher.json": "10f1025c60029d453bdf88cbed9129556923972aa0f0175f415d8b66831ba137",
       "r/aspect-ratio.json": "8703089408eb43664ebb11e1f01d2c38362832f16ff2d32344725e5fb097e654",
       "r/attachment.json": "7165889e30f854b7e2c020a4520290640d6090916be5380c0756cf11de5c8f86",
       "r/avatar.json": "54d806ac679693527082708990e12cd89dd7a9f480b789e9ac60984467182ee2",

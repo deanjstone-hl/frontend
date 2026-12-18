@@ -34,6 +34,8 @@ type AppSwitcherProps = {
    * trigger is as it was. AppShell sets it when it is given a `pageTitle`.
    */
   compactOnPhone?: boolean
+  /** List app names only: no icon and no description. Off by default. */
+  namesOnly?: boolean
   renderLink?: RenderLink
   className?: string
 }
@@ -60,6 +62,42 @@ const isDesktop = () => typeof window.matchMedia === "function" && window.matchM
 
 const useIsDesktop = () => React.useSyncExternalStore(subscribeToDesktop, isDesktop, () => false)
 
+// The Light / Dark / System switch. The switcher shows it, and the shell's More sheet does when the
+// colour mode sits there.
+function ColourModeToggle({
+  mode,
+  onModeChange,
+  className,
+}: {
+  mode?: ModePreference
+  onModeChange: (mode: ModePreference) => void
+  className?: string
+}) {
+  return (
+    <div data-slot="app-switcher-mode" className={cn("flex flex-col gap-2 border-t px-4 py-3", className)}>
+      <span className="text-xs font-medium text-muted-foreground">Colour mode</span>
+      <ToggleGroup
+        aria-label="Colour mode"
+        variant="outline"
+        spacing={0}
+        value={mode ? [mode] : []}
+        onValueChange={(value) => {
+          const next = value[0] as ModePreference | undefined
+          if (next && next !== mode) onModeChange(next)
+        }}
+        className="w-full"
+      >
+        {MODE_OPTIONS.map(({ value, label, icon: Icon }) => (
+          <ToggleGroupItem key={value} value={value} className="min-h-11 flex-1 gap-1.5">
+            <Icon aria-hidden="true" />
+            {label}
+          </ToggleGroupItem>
+        ))}
+      </ToggleGroup>
+    </div>
+  )
+}
+
 // The app name in the shell's header; tapping it opens every app and the
 // colour-mode quick toggle: a popover on desktop, a bottom sheet on a phone. The
 // full theme list lives in the settings page's Appearance section.
@@ -70,6 +108,7 @@ function AppSwitcher({
   mode,
   onModeChange,
   compactOnPhone = false,
+  namesOnly = false,
   renderLink = renderAnchor,
   className,
 }: AppSwitcherProps) {
@@ -127,14 +166,14 @@ function AppSwitcher({
                 ),
                 children: (
                   <>
-                    {app.icon ? (
+                    {!namesOnly && app.icon ? (
                       <span aria-hidden="true" className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-muted text-foreground [&_svg]:size-4">
                         {app.icon}
                       </span>
                     ) : null}
                     <span className="flex min-w-0 flex-1 flex-col">
                       <span className="truncate text-sm font-medium">{app.name}</span>
-                      {app.description ? (
+                      {!namesOnly && app.description ? (
                         <span className="truncate text-xs text-muted-foreground">{app.description}</span>
                       ) : null}
                     </span>
@@ -146,29 +185,7 @@ function AppSwitcher({
           )
         })}
       </ul>
-      {onModeChange ? (
-        <div data-slot="app-switcher-mode" className="flex flex-col gap-2 border-t px-4 py-3">
-          <span className="text-xs font-medium text-muted-foreground">Colour mode</span>
-          <ToggleGroup
-            aria-label="Colour mode"
-            variant="outline"
-            spacing={0}
-            value={mode ? [mode] : []}
-            onValueChange={(value) => {
-              const next = value[0] as ModePreference | undefined
-              if (next && next !== mode) onModeChange(next)
-            }}
-            className="w-full"
-          >
-            {MODE_OPTIONS.map(({ value, label, icon: Icon }) => (
-              <ToggleGroupItem key={value} value={value} className="min-h-11 flex-1 gap-1.5">
-                <Icon aria-hidden="true" />
-                {label}
-              </ToggleGroupItem>
-            ))}
-          </ToggleGroup>
-        </div>
-      ) : null}
+      {onModeChange ? <ColourModeToggle mode={mode} onModeChange={onModeChange} /> : null}
     </>
   )
 
@@ -205,5 +222,5 @@ function AppSwitcher({
   )
 }
 
-export { AppSwitcher }
+export { AppSwitcher, ColourModeToggle }
 export type { AppSwitcherProps, SwitcherApp }
