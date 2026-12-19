@@ -61,7 +61,7 @@ function DialogContent({
       <DialogPopup
         data-close-button={showCloseButton ? "" : undefined}
         className={cn(
-          "group/dialog-content fixed top-1/2 left-1/2 z-50 grid w-full max-w-[calc(100%-2*max(1rem,var(--safe-l),var(--safe-r)))] max-h-[calc(100dvh-2rem-2*max(var(--safe-t),var(--safe-b)))] -translate-x-1/2 -translate-y-1/2 overflow-y-auto gap-4 rounded-xl bg-popover p-4 text-sm text-popover-foreground ring-1 ring-foreground/10 duration-100 outline-none sm:max-w-sm data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95",
+          "group/dialog-content fixed top-1/2 left-1/2 z-50 grid w-full max-w-[calc(100%-2*max(0.5rem,var(--safe-l),var(--safe-r)))] max-h-[calc(100dvh-2*max(0.5rem,var(--safe-t),var(--safe-b)))] -translate-x-1/2 -translate-y-1/2 overflow-y-auto gap-4 rounded-xl bg-popover p-4 text-sm text-popover-foreground shadow-lg ring-1 ring-foreground/10 contrast-more:ring-2 contrast-more:ring-foreground duration-100 outline-none sm:max-w-sm motion-reduce:animate-none data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95",
           className
         )}
         {...props}

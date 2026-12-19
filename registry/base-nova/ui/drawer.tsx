@@ -149,17 +149,17 @@ function DrawerContent({
         data-snap-points={hasSnapPoints ? "" : undefined}
         className={cn(
           // Base.
-          "group/drawer-content relative flex min-h-0 flex-col bg-popover text-sm text-popover-foreground outline-none select-none data-[swipe-direction=down]:rounded-t-xl data-[swipe-direction=down]:border-t data-[swipe-direction=left]:rounded-r-xl data-[swipe-direction=left]:border-r data-[swipe-direction=right]:rounded-l-xl data-[swipe-direction=right]:border-l data-[swipe-direction=up]:rounded-b-xl data-[swipe-direction=up]:border-b",
-          // Bleed: covers the gap a drag past the edge opens.
-          "after:pointer-events-none after:absolute after:bg-(--drawer-bleed-background,var(--color-popover)) data-[swipe-axis=x]:after:inset-y-0 data-[swipe-axis=x]:after:w-(--bleed) data-[swipe-axis=y]:after:inset-x-0 data-[swipe-axis=y]:after:h-(--bleed) data-[swipe-direction=down]:after:top-full data-[swipe-direction=left]:after:right-full data-[swipe-direction=right]:after:left-full data-[swipe-direction=up]:after:bottom-full [--bleed:3rem]",
+          "group/drawer-content relative flex min-h-0 flex-col rounded-xl bg-popover text-sm text-popover-foreground shadow-lg ring-1 ring-foreground/10 contrast-more:ring-2 contrast-more:ring-foreground outline-none select-none",
+          // Bleed: covers the gap a drag past the edge opens. A floating card has its gap on every side,
+          // so the bleed is off: it would show as a band between the card and the screen edge.
+          "after:hidden after:pointer-events-none after:absolute after:bg-(--drawer-bleed-background,var(--color-popover)) data-[swipe-axis=x]:after:inset-y-0 data-[swipe-axis=x]:after:w-(--bleed) data-[swipe-axis=y]:after:inset-x-0 data-[swipe-axis=y]:after:h-(--bleed) data-[swipe-direction=down]:after:top-full data-[swipe-direction=left]:after:right-full data-[swipe-direction=right]:after:left-full data-[swipe-direction=up]:after:bottom-full [--bleed:3rem]",
           // Sizing: a snap-point drawer takes the full height its largest point is a fraction of.
           "data-[swipe-axis=x]:w-3/4 data-[swipe-axis=x]:flex-row data-[swipe-axis=x]:sm:w-96 data-[swipe-axis=y]:max-h-[calc(100dvh-6rem)] data-[swipe-axis=y]:data-snap-points:h-[calc(100dvh-6rem)]",
           // Nested: a sheet opened from inside this one steps this one back.
           "origin-bottom data-[swipe-direction=left]:origin-left data-[swipe-direction=right]:origin-right data-[swipe-direction=up]:origin-top [scale:calc(1-var(--drawer-stack,0)*0.05)]",
-          // Insets: the sheet is flush with a screen edge, so it clears the status bar,
-          // the home indicator and the display curves itself. Only a snap-point drawer
-          // can reach the full screen height, so only it takes the top inset.
-          "data-[swipe-direction=down]:pb-(--safe-b) data-[swipe-direction=up]:pt-(--safe-t) data-[swipe-axis=y]:pl-(--safe-l) data-[swipe-axis=y]:pr-(--safe-r) data-[swipe-axis=y]:data-snap-points:pt-(--safe-t) data-[swipe-axis=x]:pt-(--safe-t) data-[swipe-axis=x]:pb-(--safe-b) data-[swipe-direction=left]:pl-(--safe-l) data-[swipe-direction=right]:pr-(--safe-r)",
+          // Insets: the card floats 0.5rem in from every screen edge, the same inset as the app
+          // shell's top bar, plus the safe area on the edge it sits against.
+          "data-[swipe-axis=y]:mx-2 data-[swipe-axis=y]:w-auto data-[swipe-direction=down]:mb-[calc(var(--safe-b)+0.5rem)] data-[swipe-direction=up]:mt-[calc(var(--safe-t)+0.5rem)] data-[swipe-axis=x]:my-2 data-[swipe-direction=left]:ml-[calc(var(--safe-l)+0.5rem)] data-[swipe-direction=right]:mr-[calc(var(--safe-r)+0.5rem)]",
           className
         )}
         {...props}
