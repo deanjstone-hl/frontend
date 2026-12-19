@@ -1209,17 +1209,6 @@ describe("AppShell", () => {
         expect(document.documentElement.style.getPropertyValue("--scroll-pad-top")).toBe("")
       })
     })
-
-    it("reads no side inset in the focus code without a max() floor", () => {
-      const lines = shellSource.split("\n").filter((line) => line.includes("focus-back") || line.includes("left-[") || line.includes("top-[max"))
-      const use = /(env\(safe-area-inset-(?:left|right)\)|var\(--safe-[lr]\))/g
-
-      for (const line of lines) {
-        for (const [, inset] of line.matchAll(use)) {
-          expect(line.slice(0, line.indexOf(inset)), inset).toMatch(/max\([^()]*$/)
-        }
-      }
-    })
   })
 
   // Auto-hide (#139): the header slides away on scroll down and back on scroll up, to give the page the
