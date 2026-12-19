@@ -409,7 +409,7 @@ registry/
   lib/page-transition-core.ts  theme tokens to glimm band colours (page-transition)
   base-nova/ui/               73 listed base-nova components (Base UI, plus link-pill, graph-3d, chart, data-table, page-transition)
   base-nova/hooks/            use-mobile (pulled by sidebar), use-online (pulled by offline-banner), use-highlighted-code (pulled by code-block), use-theme-preference, use-font-preference, use-filter-state, use-display-settings
-  base-nova/blocks/           v3 layout blocks: app-shell, app-switcher, page-header, empty-page, settings-page, login, card-list, issue-row, filter-builder, grouped-list, file-diff
+  base-nova/blocks/           v3 layout blocks: app-shell, focus-back, app-switcher, page-header, empty-page, settings-page, login, card-list, issue-row, filter-builder, grouped-list, file-diff
   design-check/             scripts and workflow of the design-check item (CI, not UI)
   app-html-head/            iPhone <head> tags snippet (app-html-head item)
   links/                    links.json, its schema, links.sh and the link-check script and workflow (ADR-0004)
@@ -874,7 +874,7 @@ npx shadcn add deanjstone/frontend/app-shell#v3.0.0
 | Type scale | Tailwind's sizes | T3's scale: `text-xs` is 13px/17px (was 12px/16px), `text-xl` 21px, `text-2xl` 26px; `text-2xs` and `text-3xs` are new | Swap `text-xs` for `text-2xs` where the old 12px is wanted |
 | Glass tokens | none | `--glass-surface`, `--glass-fallback`, `--glass-blur`, `--glass-opacity`, `--glass-saturation`; `surface-glass`, `dialog-glass`, `dropdown-glass` utilities | Nothing, unless you want the glass recipe |
 | Theme preference | Per-app | `theme-preference` lib (cookie `ds-theme` on a configurable parent domain, `localStorage` fallback, no-flash `themeInitScript()`) and the `use-theme-preference` hook | Put `themeInitScript()` in `<head>` |
-| Layout blocks | none | `app-shell`, `app-switcher`, `page-header`, `empty-page`, `settings-page`, `login`, `card-list`, `issue-row`, `filter-builder`, `grouped-list`, `file-diff`, plus the `nav-link` lib | Optional; add the ones you want |
+| Layout blocks | none | `app-shell`, `focus-back`, `app-switcher`, `page-header`, `empty-page`, `settings-page`, `login`, `card-list`, `issue-row`, `filter-builder`, `grouped-list`, `file-diff`, plus the `nav-link` lib | Optional; add the ones you want |
 | Radius | `0.625rem` | `0.625rem`, unchanged | Nothing |
 
 Rules for the blocks and the full token map are in
@@ -1205,6 +1205,32 @@ without them gets today's header, switcher and tab bar.
 
 The tests are in `test/app-shell-settings.test.tsx`. A 390px and 1280px story,
 light and dark, is not yet in the demo harness.
+
+### `focus-back`: the floating back control on its own
+
+`focus-back` is the round glass back control that `app-shell` draws in focus mode (`chrome="none"`), as its own registry block. A detail page with no top bar can use it without the shell. The shell and the block share one component, so the look and the keyboard behaviour match.
+
+```tsx
+import { FocusBack } from "@/components/focus-back"
+
+<FocusBack href="/inbox" label="Back to Inbox" />
+<FocusBack onBack={() => setOpen(false)} label="Close thread" />
+```
+
+| Prop | Default | What it does |
+| --- | --- | --- |
+| `href` | none | Renders a link to it. Give `href` or `onBack`, not both. |
+| `onBack` | none | Renders a native `button` that calls it, for a back that is not a route. |
+| `label` | `"Back"` | The control's accessible name. |
+| `renderLink` | `renderAnchor` | Renders the link through your router, as `nav-link` does. Link only. |
+| `ref` | none | Receives the floating wrapper, for a consumer that measures it. |
+| `dataSlot` | `"focus-back"` | The wrapper's `data-slot`. `app-shell` passes `app-shell-focus-back`, so selectors written for it keep working. |
+
+- **Placement.** It is `fixed` in the top-left corner, `z-50`, at `max(1rem, var(--safe-t|l))`: it stays while the page scrolls and clears the notch and the display curve. Its touch target is at least 44px and grows with the type, up to 66px. Use it only on a page with no top bar; a page with a top bar keeps its back button in the bar.
+- **Keyboard.** A native link or button: Tab reaches it, Enter or Space activates it, and it shows a `focus-visible` ring.
+- **Slot kept.** Focus mode still draws its wrapper as `data-slot="app-shell-focus-back"`, so a consumer that queries it (myargus' reader test does) keeps passing on re-pull.
+- **Defaults kept.** Nothing changes for an `app-shell` consumer that re-pulls without new settings: focus mode draws the same control with the same `back` prop.
+- **Tests and proof.** `test/focus-back.test.tsx` covers the link and button, the accessible name, keyboard focus and the stay-visible placement. `docs/focus-back/` is the demo: `node docs/focus-back/smoke-check.mjs` builds it, checks the control in the 390px and 1280px panels, light and dark, in one headless Chromium tab, and writes `docs/assets/focus-back-demo.png`. The 390px panel is a 390px-wide frame, not a 390px device viewport.
 
 ## Safe areas (iPhone)
 
