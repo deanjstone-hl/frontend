@@ -190,6 +190,10 @@ describe("Dialog: the same component API for consumers", () => {
     expect(content.getAttribute("data-slot")).toBe("dialog-content")
     expect(content.className).toContain("custom-content")
     expect(content.className).toContain("rounded-xl")
+    expect(content.className).toContain("shadow-lg")
+    expect(content.className).toContain("contrast-more:ring-2")
+    expect(content.className).toContain("motion-reduce:animate-none")
+    expect(content.className).toContain("max-w-[calc(100%-2*max(0.5rem,var(--safe-l),var(--safe-r)))]")
     expect(content.hasAttribute("data-close-button")).toBe(true)
 
     expect(baseElement.querySelector('[data-slot="dialog-overlay"]')).toBeTruthy()

@@ -128,6 +128,41 @@ describe("Sheet: behaviour (frontend#245, on @ui-sdk)", () => {
   })
 })
 
+describe("Sheet: a floating card", () => {
+  it.each(["top", "right", "bottom", "left"] as const)("floats on the %s side: rounded all round, shadowed, no edge line", async (side) => {
+    render(<Menu open side={side} />)
+    const sheet = await screen.findByRole("dialog")
+    const classes = sheet.className.split(/\s+/)
+
+    expect(classes).toContain("rounded-xl")
+    expect(classes).toContain("shadow-lg")
+    expect(classes).toContain("ring-1")
+    expect(classes).toContain("contrast-more:ring-2")
+    expect(classes.filter((name) => /^(data-\[side=[a-z]+\]:)?border-[trbl]$/.test(name))).toEqual([])
+  })
+
+  it.each([
+    ["bottom", "data-[side=bottom]:bottom-[calc(var(--safe-b)+0.5rem)]"],
+    ["right", "data-[side=right]:right-[calc(var(--safe-r)+0.5rem)]"],
+    ["left", "data-[side=left]:left-[calc(var(--safe-l)+0.5rem)]"],
+    ["top", "data-[side=top]:top-[calc(var(--safe-t)+0.5rem)]"],
+  ] as const)("insets the %s card by 0.5rem past the safe area", async (side, inset) => {
+    render(<Menu open side={side} />)
+    const sheet = await screen.findByRole("dialog")
+
+    expect(sheet.className.split(/\s+/)).toContain(inset)
+  })
+
+  it("keeps the close button in the card's corner, inside the rounded edge", async () => {
+    const { baseElement } = render(<Menu open side="bottom" />)
+    await screen.findByRole("dialog")
+    const close = baseElement.querySelector('[data-slot="sheet-close"]')
+
+    expect(close?.className).toContain("top-3")
+    expect(close?.className).toContain("right-3")
+  })
+})
+
 describe("Sheet: the same component API for consumers", () => {
   it.each(["top", "right", "bottom", "left"] as const)("keeps its slot and marks the %s side", async (side) => {
     const { baseElement } = render(<Menu open side={side} />)

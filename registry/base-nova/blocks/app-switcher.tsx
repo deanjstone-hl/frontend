@@ -211,7 +211,7 @@ function AppSwitcher({
       <SheetTrigger render={trigger}>
         {triggerContent}
       </SheetTrigger>
-      <SheetContent side="bottom" className="rounded-t-xl">
+      <SheetContent side="bottom">
         <SheetHeader>
           <SheetTitle>Switch app</SheetTitle>
           <SheetDescription className="sr-only">Open another app, or change the colour mode.</SheetDescription>

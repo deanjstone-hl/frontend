@@ -625,7 +625,7 @@ function AppShell({
                 <EllipsisIcon aria-hidden="true" />
                 <span className="truncate">More</span>
               </SheetTrigger>
-              <SheetContent side="bottom" className="rounded-t-xl">
+              <SheetContent side="bottom">
                 <SheetHeader>
                   <SheetTitle>More</SheetTitle>
                   <SheetDescription className="sr-only">The rest of this app&apos;s sections.</SheetDescription>

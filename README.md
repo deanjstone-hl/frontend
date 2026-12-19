@@ -48,7 +48,7 @@ pnpm install --frozen-lockfile
 | `node scripts/drift-canary/canary.mjs --dry-run` | Reads npm and shadcn's published items now and prints any upstream drift; files nothing. See [Drift canary](#drift-canary-upstream-changes-filed-as-repair-briefs) |
 | `node scripts/upstream-follow/follow.mjs apply <shadcn\|impeccable> <version>` | Moves a pin in every file that writes it and regenerates `r/` and its stamp; what an upstream-follow issue tells a worker to run. See [Upstream follow](#upstream-follow-trying-a-moved-pin-before-anyone-lands-it) |
 | `pnpm gate:geometry` | Browser check of safe areas and curves; see [Curve-geometry gate](#curve-geometry-gate) |
-| `node docs/<demo>/smoke-check.mjs` | Builds a demo and checks it in headless Chromium: `data`, `form-inputs`, `layout`, `page-transition`; `docs/card-list/screenshots.mjs`, `docs/issue-row/screenshots.mjs`, `docs/filter-builder/screenshots.mjs`, `docs/grouped-list/screenshots.mjs` and `docs/ds-theme/screenshots.mjs` do the same in headless WebKit; `docs/menus/keyboard-check.mjs` and `docs/graph-3d/{measure,inspect}.mjs` likewise |
+| `node docs/<demo>/smoke-check.mjs` | Builds a demo and checks it in headless Chromium: `floating-cards` (sheet, drawer, dialog, alert-dialog at 390px and 1280px, light and dark), `data`, `form-inputs`, `layout`, `page-transition`; `docs/card-list/screenshots.mjs`, `docs/issue-row/screenshots.mjs`, `docs/filter-builder/screenshots.mjs`, `docs/grouped-list/screenshots.mjs` and `docs/ds-theme/screenshots.mjs` do the same in headless WebKit; `docs/menus/keyboard-check.mjs` and `docs/graph-3d/{measure,inspect}.mjs` likewise |
 
 There is nothing to run as a server: the registry is files. A demo script builds
 and serves its page for the length of its run and then stops.
@@ -1232,6 +1232,37 @@ import { FocusBack } from "@/components/focus-back"
 - **Defaults kept.** Nothing changes for an `app-shell` consumer that re-pulls without new settings: focus mode draws the same control with the same `back` prop.
 - **Tests and proof.** `test/focus-back.test.tsx` covers the link and button, the accessible name, keyboard focus and the stay-visible placement. `docs/focus-back/` is the demo: `node docs/focus-back/smoke-check.mjs` builds it, checks the control in the 390px and 1280px panels, light and dark, in one headless Chromium tab, and writes `docs/assets/focus-back-demo.png`. The 390px panel is a 390px-wide frame, not a 390px device viewport.
 
+## Floating cards
+
+`sheet`, `drawer`, `dialog` and `alert-dialog` draw a floating card, and so do the
+More and switcher sheets in `app-shell`. This is the default: a consumer gets it by
+re-pulling, with no setting.
+
+- **Inset.** The card sits `0.5rem` in from each screen edge, the same inset as the
+  app shell's floating top bar, plus the safe area on the edge it touches.
+- **Corners and shadow.** Rounded on all four sides (`rounded-xl`), with a soft
+  `shadow-lg`, and no border on the edge it slides from. The old dark line along a
+  bottom or side edge is gone.
+- **Edge in dark mode.** A `ring-1` at 10% of the foreground colour, raised to 20% in
+  dark mode, so the edge stays visible on the dark popover.
+- **Contrast.** Under `contrast-more`, the ring is 2px and fully opaque.
+- **Motion.** Reduced motion turns off the dialog's zoom (`motion-reduce:animate-none`)
+  and the sheet's transition (`motion-reduce:transition-none`), as before.
+- **Keyboard and gestures.** Focus trap and Escape come from the SDK and are checked by the demo. Swipe-to-close on a drawer is unchanged in code but not exercised by the demo.
+- **On-screen keyboard.** A bottom or top sheet and a dialog cap their height at
+  `100dvh`, so a long card scrolls rather than running under the keyboard.
+- **Centred items.** A `dialog` is capped at `100% - 1rem` wide and `sm:max-w-sm`; an
+  `alert-dialog` keeps its `max-w-xs` size and so sits further in on a phone.
+
+Tests: `test/sheet.test.tsx`, `test/dialog.test.tsx`, `test/alert-dialog.test.tsx` and
+`test/drawer.test.tsx` assert the card classes. `docs/floating-cards/` is the demo:
+`node docs/floating-cards/smoke-check.mjs` opens each item (sheet, drawer, dialog,
+alert-dialog) at 390px and 1280px, light and dark, in one headless Chromium tab. It
+checks the inset, corners, shadow and edge line, focus and Escape, then writes one
+screenshot per item to `docs/assets/floating-cards/`. Checks run against the layout
+viewport only: the safe-area insets are `0` there, so the iPhone curve is covered by
+`pnpm gate:geometry`, not by this demo.
+
 ## Safe areas (iPhone)
 
 The theme carries the safe-area foundation, so an app never hand-rolls an inset
@@ -1312,12 +1343,11 @@ sheet by hand ([design-system#140](https://github.com/deanjstone/design-system/i
 
 | Item | Edge | Inset |
 |---|---|---|
-| `sheet` | top; left and right | Top: `--safe-t`, `--safe-l`, `--safe-r`. Left and right: `--safe-t`, `--safe-b` and the outer-edge `--safe-l` or `--safe-r` |
-| `sheet` | bottom | `max(var(--safe-b), 1rem)`, plus `--safe-l` / `--safe-r` |
-| `sheet` close button | top, right | Offset by `--safe-t` / `--safe-r` as well, because an absolutely positioned control ignores the popup's padding |
-| `dialog`, `alert-dialog` | all | Height capped at `100dvh - 2rem - 2 * max(safe-t, safe-b)` and scrolls; side margin is `max(1rem, safe-l, safe-r)`. The cap is symmetric because the dialog is centred |
+| `sheet` | every side | A floating card: `0.5rem` past the safe area on each side it touches (see [Floating cards](#floating-cards)) |
+| `sheet` close button | top, right | `top-3 right-3` inside the card's corner, because the card's inset already clears the safe area |
+| `dialog`, `alert-dialog` | all | Height capped at `100dvh - 2 * max(0.5rem, safe-t, safe-b)` and scrolls; side margin is `max(0.5rem, safe-l, safe-r)`. The cap is symmetric because the dialog is centred |
 | `dialog` header | right | `pr-10` when the close button shows, so a long title clears it |
-| `drawer` | by swipe direction | `--safe-b` (down), `--safe-t` (up and any snap-point drawer), `--safe-l` / `--safe-r` on the sides |
+| `drawer` | by swipe direction | A floating card: `0.5rem` past the safe area on the edge it sits against (`--safe-b` down, `--safe-t` up, `--safe-l` / `--safe-r` on the sides), and `0.5rem` on the others |
 | `sonner` | top, bottom | Default `offset` and `mobileOffset` of `calc(var(--safe-t) + 8px)` and `calc(var(--safe-b) + 8px)`. A consumer's own `offset` replaces them |
 
 `DrawerContent` takes an opt-in `showCloseButton` (default `false`, so existing

@@ -167,6 +167,18 @@ describe("Drawer: the same component API for consumers", () => {
     expect(drawer.getAttribute("data-swipe-direction")).toBe("down")
   })
 
+  it("floats as a card: rounded all round, shadowed, inset from the screen edge", async () => {
+    render(<Example open />)
+    const drawer = await screen.findByRole("dialog")
+    const classes = drawer.className.split(/\s+/)
+
+    expect(classes).toContain("rounded-xl")
+    expect(classes).toContain("shadow-lg")
+    expect(classes).toContain("contrast-more:ring-2")
+    expect(classes).toContain("data-[swipe-direction=down]:mb-[calc(var(--safe-b)+0.5rem)]")
+    expect(classes.filter((name) => /^(data-\[swipe-direction=[a-z]+\]:)?border-[trbl]$/.test(name))).toEqual([])
+  })
+
   it("marks a drawer with snap points, and rests it on the first", async () => {
     render(<Example open snapPoints={[0.5, 1]} />)
     const drawer = await screen.findByRole("dialog")

@@ -132,6 +132,9 @@ describe("AlertDialog: the same component API for consumers", () => {
     expect(dialog.getAttribute("data-slot")).toBe("alert-dialog-content")
     expect(dialog.getAttribute("data-size")).toBe("sm")
     expect(dialog.className).toContain("rounded-xl")
+    expect(dialog.className).toContain("shadow-lg")
+    expect(dialog.className).toContain("contrast-more:ring-2")
+    expect(dialog.className).toContain("motion-reduce:animate-none")
     for (const slot of ["alert-dialog-overlay", "alert-dialog-header", "alert-dialog-footer", "alert-dialog-media", "alert-dialog-title", "alert-dialog-description", "alert-dialog-action", "alert-dialog-cancel"]) {
       expect(baseElement.querySelector(`[data-slot="${slot}"]`), slot).toBeTruthy()
     }
