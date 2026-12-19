@@ -1,0 +1,63 @@
+@import "tailwindcss";
+@source "__REGISTRY__";
+@source "./";
+@custom-variant dark (&:is(.dark *));
+@import "__THEME__";
+
+body {
+  font-family: var(--font-sans-stack);
+  background: var(--background);
+  color: var(--foreground);
+  margin: 0;
+}
+
+main {
+  display: grid;
+  gap: 2rem;
+  padding: 2rem;
+  grid-template-columns: 390px 390px;
+  align-items: start;
+  justify-content: start;
+}
+
+.wide {
+  grid-column: 1 / -1;
+}
+
+.frame {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  transform: translateZ(0);
+  background: var(--background);
+  color: var(--foreground);
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+}
+
+.frame-390 {
+  width: 390px;
+  height: 640px;
+}
+
+.frame-1280 {
+  width: 1280px;
+  max-width: 100%;
+  height: 480px;
+}
+
+.frame-body {
+  height: 100%;
+  overflow-y: auto;
+  padding: 5rem 1.25rem 2rem;
+}
+
+.frame-body p + p {
+  margin-top: 1rem;
+}
+
+.dark-panel {
+  background: var(--background);
+  color: var(--foreground);
+  padding: 0;
+}
