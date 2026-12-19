@@ -149,7 +149,7 @@ function DrawerContent({
         data-snap-points={hasSnapPoints ? "" : undefined}
         className={cn(
           // Base.
-          "group/drawer-content relative flex min-h-0 flex-col rounded-xl bg-popover text-sm text-popover-foreground shadow-lg ring-1 ring-foreground/10 contrast-more:ring-2 contrast-more:ring-foreground outline-none select-none",
+          "group/drawer-content relative flex min-h-0 flex-col rounded-xl bg-popover text-sm text-popover-foreground shadow-lg ring-1 ring-foreground/10 dark:ring-foreground/20 contrast-more:ring-2 contrast-more:ring-foreground outline-none select-none",
           // Bleed: covers the gap a drag past the edge opens. A floating card has its gap on every side,
           // so the bleed is off: it would show as a band between the card and the screen edge.
           "after:hidden after:pointer-events-none after:absolute after:bg-(--drawer-bleed-background,var(--color-popover)) data-[swipe-axis=x]:after:inset-y-0 data-[swipe-axis=x]:after:w-(--bleed) data-[swipe-axis=y]:after:inset-x-0 data-[swipe-axis=y]:after:h-(--bleed) data-[swipe-direction=down]:after:top-full data-[swipe-direction=left]:after:right-full data-[swipe-direction=right]:after:left-full data-[swipe-direction=up]:after:bottom-full [--bleed:3rem]",
