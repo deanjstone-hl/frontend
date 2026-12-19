@@ -5,6 +5,7 @@ import { ChevronLeftIcon, EllipsisIcon } from "lucide-react"
 import { cn } from "cn"
 
 import { AppSwitcher, ColourModeToggle, type AppSwitcherProps } from "@/components/app-switcher"
+import { FocusBack } from "@/components/focus-back"
 import { buttonVariants } from "@/components/ui/button"
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet"
 import { renderAnchor, type RenderLink } from "@/lib/nav-link"
@@ -471,21 +472,13 @@ function AppShell({
         />
         {focus ? (
           back ? (
-            <div
+            <FocusBack
               ref={backRef}
-              data-slot="app-shell-focus-back"
-              className="fixed top-[max(1rem,var(--safe-t))] left-[max(1rem,var(--safe-l))] z-50"
-            >
-              {renderLink({
-                href: back.href,
-                "aria-label": back.label ?? "Back",
-                className: cn(
-                  glassBar,
-                  "flex min-h-[clamp(44px,2.75rem,66px)] min-w-[clamp(44px,2.75rem,66px)] items-center justify-center rounded-full text-foreground outline-none transition-colors hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring [&_svg]:size-5 [&_svg]:shrink-0"
-                ),
-                children: <ChevronLeftIcon aria-hidden="true" />,
-              })}
-            </div>
+              dataSlot="app-shell-focus-back"
+              href={back.href}
+              label={back.label ?? "Back"}
+              renderLink={renderLink}
+            />
           ) : null
         ) : (
           <div

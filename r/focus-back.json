@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "focus-back",
+  "dependencies": [
+    "lucide-react",
+    "cn@^0.5.0"
+  ],
+  "registryDependencies": [
+    "deanjstone/frontend/nav-link"
+  ],
+  "files": [
+    {
+      "path": "registry/base-nova/blocks/focus-back.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { ChevronLeftIcon } from \"lucide-react\"\nimport { cn } from \"cn\"\n\nimport { renderAnchor, type RenderLink } from \"@/lib/nav-link\"\n\ntype FocusBackLink = {\n  /** Where the control goes. Renders a link. */\n  href: string\n  onBack?: never\n}\n\ntype FocusBackAction = {\n  /** What the control does. Renders a button, for a back that is not a route. */\n  onBack: () => void\n  href?: never\n}\n\ntype FocusBackProps = (FocusBackLink | FocusBackAction) & {\n  /** The control's accessible name. Defaults to \"Back\". */\n  label?: string\n  /** Renders the link through the app's router. Defaults to a plain anchor. Link only. */\n  renderLink?: RenderLink\n  /** Receives the floating wrapper, for a consumer that measures it. */\n  ref?: React.Ref<HTMLDivElement>\n  /** The wrapper's data-slot. Defaults to \"focus-back\"; `app-shell` passes its own, so its consumers' selectors hold. */\n  dataSlot?: string\n}\n\nconst glassControl =\n  \"surface-glass border border-border/60 shadow-lg flex min-h-[clamp(44px,2.75rem,66px)] min-w-[clamp(44px,2.75rem,66px)] items-center justify-center rounded-full text-foreground outline-none transition-colors hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring [&_svg]:size-5 [&_svg]:shrink-0\"\n\n/**\n * A floating round back control for a page with no top bar: a detail page, an article, a scanner. It\n * stays fixed in the top-left corner while the page scrolls, clear of the safe area. Show it only on a\n * page that has no header; a page with a top bar keeps its back button in the bar. Focus mode\n * (`chrome=\"none\"`) on `AppShell` draws this same control for its `back`.\n */\nfunction FocusBack({ href, onBack, label = \"Back\", renderLink = renderAnchor, ref, dataSlot = \"focus-back\" }: FocusBackProps) {\n  return (\n    <div\n      ref={ref}\n      data-slot={dataSlot}\n      className=\"fixed top-[max(1rem,var(--safe-t))] left-[max(1rem,var(--safe-l))] z-50\"\n    >\n      {href !== undefined ? (\n        renderLink({\n          href,\n          \"aria-label\": label,\n          className: cn(glassControl),\n          children: <ChevronLeftIcon aria-hidden=\"true\" />,\n        })\n      ) : (\n        <button type=\"button\" aria-label={label} onClick={onBack} className={cn(glassControl)}>\n          <ChevronLeftIcon aria-hidden=\"true\" />\n        </button>\n      )}\n    </div>\n  )\n}\n\nexport { FocusBack, type FocusBackProps }\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:block"
+}

@@ -1398,13 +1398,31 @@
       ]
     },
     {
+      "name": "focus-back",
+      "type": "registry:block",
+      "registryDependencies": [
+        "deanjstone/frontend/nav-link"
+      ],
+      "dependencies": [
+        "lucide-react",
+        "cn@^0.5.0"
+      ],
+      "files": [
+        {
+          "path": "registry/base-nova/blocks/focus-back.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "app-shell",
       "type": "registry:block",
       "registryDependencies": [
         "deanjstone/frontend/app-switcher",
         "deanjstone/frontend/button",
         "deanjstone/frontend/sheet",
-        "deanjstone/frontend/nav-link"
+        "deanjstone/frontend/nav-link",
+        "deanjstone/frontend/focus-back"
       ],
       "dependencies": [
         "lucide-react",

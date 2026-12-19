@@ -7,16 +7,17 @@
     }
   },
   "input": {
-    "hash": "a08df71e118de8cc84743809e2ef1ce521d10f337e4f36e7da232119784932cb",
+    "hash": "5e584b4e64a7921cb9b5833d347741a5c9f0e3b6d26fc911b21ecbc4b77e6bfd",
     "files": {
-      "registry.json": "ab99c412c44f4fca88e9041598abb8a509f3b1353cd8b999db6cc00ee078875f",
+      "registry.json": "b38f41c6dbba30f071d6b49963ccc0d45e827bf1c3822f10dbaf557e4d8a099c",
       "registry/app-html-head/app-html-head.html": "d0a957059db004b4926d8aea3d7cfa4ff71912d6af71da2132971b449b6d8fa6",
-      "registry/base-nova/blocks/app-shell.tsx": "56bf74185ea5c8e1fd67bb60b05ab8241c83a3cc35dfee978fe770123ecd3a8d",
+      "registry/base-nova/blocks/app-shell.tsx": "e5a06d101f5806bbdf48c0efbdc859bb1ce43efe2df5f36530c914605167cc81",
       "registry/base-nova/blocks/app-switcher.tsx": "4305c59d7b8e50b3a3c19d45b4f49c02b1b7a55998f22905e131d5de3dfe68a6",
       "registry/base-nova/blocks/card-list.tsx": "21c71b856b6cfca46fdbb29539cc166a729da7795d2cf616b6171bd1b9d38f3c",
       "registry/base-nova/blocks/empty-page.tsx": "1d2c6c4d76e83b9109ee49b1dca7cb2ffc5b3a1049cbfc5a5441380378676969",
       "registry/base-nova/blocks/file-diff.tsx": "a0162d89f0115d4aa84e55bee75f5c705a435c30d532b9196c293b07af1a01e5",
       "registry/base-nova/blocks/filter-builder.tsx": "ec61c3641ed7e715ee3558564a7aa951fe8ad827dfc92d3d3f8d773c4423bc27",
+      "registry/base-nova/blocks/focus-back.tsx": "67359def6e50525133a436e24026aaff43fd14de6d9bcbbc79d2abc6629d1017",
       "registry/base-nova/blocks/grouped-list.tsx": "e2ad706ed515f66f0938c054bce9c0c4a427de051af99f3117eeba632b8e24ca",
       "registry/base-nova/blocks/issue-row.tsx": "4f2f2c7db6e4693fa11c28a28fa439ca0b7b0daaf5f10435673ce0579d497491",
       "registry/base-nova/blocks/login.tsx": "1435ee7adbf9ecce7b71924b07f08aad2c3e0c3e5fea9a7164baadb8cd10131e",
@@ -138,13 +139,13 @@
     }
   },
   "output": {
-    "hash": "6d56e992e16ed4932f551b44e7addd0e4cf637af847d9ee64a880e09943ffed3",
+    "hash": "2098b246410d764322e1132b6c097e3b597e1b94194ff28c45b6785768bc481b",
     "files": {
       "r/accordion.json": "520dc8d11031fbc0f6064a4d40f51f0c4989c5a27cb7b62c3d02b923f9fae897",
       "r/alert-dialog.json": "19842157d20aecc58b2af6df11ab993c78f1c0c04ef5bba82bca00ceac0d5069",
       "r/alert.json": "fd525b54c27e3ee9207c323d8375f6c18f599a870fe7f58f92243f0e9fc198d8",
       "r/app-html-head.json": "c47e72f9b9abbfa3bce4e893ebdd038e09e28e29a044cd84dcbbcf89ca1f665f",
-      "r/app-shell.json": "fd16af8644b95a212d986d16438ee30664a88a44e1df7052006bf87eaab21273",
+      "r/app-shell.json": "aaca1a8b7ce0b15c4ccd744eb01afc6cfab3d085931849be6c4ef05bde0cb735",
       "r/app-switcher.json": "10f1025c60029d453bdf88cbed9129556923972aa0f0175f415d8b66831ba137",
       "r/aspect-ratio.json": "8703089408eb43664ebb11e1f01d2c38362832f16ff2d32344725e5fb097e654",
       "r/attachment.json": "7165889e30f854b7e2c020a4520290640d6090916be5380c0756cf11de5c8f86",
@@ -179,6 +180,7 @@
       "r/file-diff.json": "c32ffb300a4f4fcda7c1f563cd27bb30aadad2e58acac93594d2b81f2c283963",
       "r/filter-builder.json": "e446dd769f4dad3c74b9c33b5ba334b9d5633e0fd36c4be9a1fe41b4f8d5b28c",
       "r/filter-core.json": "7142a80341448810ac97457cb37cc19f8580161cb3aaa1b379e61cfab5a6dabb",
+      "r/focus-back.json": "f96209b75b3d644d977d38c94b1196e3dee098b92e25daa4836b7261153f48d0",
       "r/font-aspekta.json": "7911b3e8eb05e0886d42055ee5c5ba0ce8a963b1cf372afe2148ecc513284793",
       "r/font-preference.json": "c90e39661df566c62ef521b2261df03e8bac323413025c84ad748a8701c626f5",
       "r/graph-3d-core.json": "ba2224f6d682df921f82c33845669637dbbcd43a8c7a07d550f3b58fbb014fa0",
@@ -223,7 +225,7 @@
       "r/progress.json": "8d8d699b62b87e2e5124ea685c2018aec742fd21c474cfcb16d2bb3fe26829a5",
       "r/questionnaire.json": "27ec82609e88adc9dc779f1cedb5daeb43c6f97ed5287460456bc1bdcca09e2d",
       "r/radio-group.json": "f2922d6c15f4ef0d2cce72e9f54a24bae003a1e2d7bc8428a906343ab4dc12e1",
-      "r/registry.json": "ab99c412c44f4fca88e9041598abb8a509f3b1353cd8b999db6cc00ee078875f",
+      "r/registry.json": "b38f41c6dbba30f071d6b49963ccc0d45e827bf1c3822f10dbaf557e4d8a099c",
       "r/relative-time.json": "8c3d27e4b7adbe7792ae5d2bd6c6e4ee404bdcc32599155072619b044b71cd75",
       "r/resizable.json": "fc1573d9252be9858da1ed20283335430eebaed678e2ee3d12a30c4d32e0d1d6",
       "r/scroll-area.json": "efd67a64124fe47d323e5cef71e2cb96e617ebca2ea501228c0897ca4e4fecd3",
